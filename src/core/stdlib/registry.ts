@@ -2025,7 +2025,7 @@ export function createDefaultStandardLibrary(): StandardLibraryRegistry {
       functionSpec('get_input_value', [], STRING),
     ]),
     typeSpec('Timer', [
-      propertySpec('interval', INT),
+      propertySpec('interval', INT, false, 'Время между срабатываниями в миллисекундах, по умолчанию 1000. Минимум 1 мс. При присваивании нуля или отрицательного значения возникает ошибка выполнения.'),
       propertySpec('running', BOOL, true, 'Идёт ли отсчёт прямо сейчас. Меняется методами start(), stop() и restart().'),
       callbackPropertySpec('on_tick', [
         callbackSpec([]),

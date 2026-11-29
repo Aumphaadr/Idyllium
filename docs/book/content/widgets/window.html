@@ -17,7 +17,7 @@ use gui;
       <h2>Создание окна</h2>
       <p>Создать окно так же просто, как создать переменную <code>int</code>:</p>
 
-      <idyl-code-block data-ide="p1=K_NXyjWPwUrDQBCGX2WYUwtlSw96SJ7AJ_BgPASa2oVkIyYhSghYEDx48gk8-ALRurbUNn2F2Tfqv5HOZWf-_b-fmYYXOk0KDm4avo_LJQecxdooPX9KecJl8lhCqoqE7iodRiYy_ns0piYyhIKqrrWZ5zXV2oRE0ym5lfSykR_p3LvsCcNODtL_A3CpYpnXo3FIQwGQ4-DpZOPe5Buv9ZiVtYfayHB7O2ETZwlWkQ-x7hmuXizJGm3nXmTrXiGvEDLIR8hb-cPwi5gDehuc1b3naYbjFg955hM_PSxfg29HV7g81VUGgz63Ac_Upbrg9gQ"><script type="text/plain">
+      <idyl-code-block data-ide="p1=KbXpkzWPwUrDQBCGX2WYUwtlSy89JE_gE3gwHgJN7UKyEZMQJQQsCB48-QQefIFoXVtqm77C7Bv5b0rnsjP__t_PTMNLnSYFBzcN38fligPOYm2UXjylPOEyeSwhVUVCd5UOIxMZ_z0aUxMZQkFV19os8ppqbUKi6ZTcWnrZyo907l0OhGEvR-nPAFyqWOX1aBzSUADkNHg62bo3-cZrPWZl46E2MtzeTtjEWYJV5EOse4arF0uyQdu5F9m5V8hrhAzyCfJO_jD8IuaI3gYX9eB5muG45UOe-cRPD8vX4NvTFS5PdZXBoC9twDM1V3Nu_wE"><script type="text/plain">
 use gui;
 
 main() {
@@ -45,7 +45,7 @@ main() {
       <h2>Типичная ошибка: забыли <code>use gui;</code></h2>
       <p>Первая ловушка, в которую попадает почти каждый: написать программу с окном, но забыть подключить библиотеку.</p>
 
-      <idyl-code-block data-ide="p1=DZSuCzWOWwqCUBCGt3KYpwQ5UFAPpxW0gh6yB0HNA55jpGIhQkHQMnpoA10wxG5bGHfUmDlP33zMP_wZeDJwIxCzDJZ27IMAZUvNpbMJwITYXcd_1TNYZmlGs0gkn0rthClLpR63kohHfpj2DBK5pSGfm6Bt5VIcj1jUW7ziGwuGN8JzvceyPpDeYdXqD-kSH7TcscAXcSE6-2zybECFvFWomo-nJoyX313FJtQ2kImiA9mhgD4f8SHkXw"><script type="text/plain">
+      <idyl-code-block data-ide="p1=D9IQUjWOTQqCUBDHr_KYlYI8qIWL1wk6QYtsIaj5wPeMVCxEKAg6Rosu0AeG2NcVxhs1Vs7qNz_mP_wLCGTkJyCmBSzcNAQBypWaS28dgQWpv0r_yjBZ4WhGM88kn0jtxTnLpR79JBFPwjg3TBKlo6GcWaBd5VMcD1i1G7zgCyuGV8JTu8O63ZPeYvPTb9I13mm5YYVP4kr09tHl2ZAKBctYdR-PXRjP37uGjaltJDNFB7JHAQNucxvKDw"><script type="text/plain">
 main() {
     gui.Window win;
     win.show();
@@ -61,7 +61,7 @@ main() {
       <h2>Настройка окна: размеры и заголовок</h2>
       <p>У окна можно менять свойства — ширину, высоту и текст в заголовке:</p>
 
-      <idyl-code-block data-ide="p1=y_bTyIVQy0oDQRD8laZPCYRNRONhFz_AL_Dgeghkkh3YnRUzYZUQMKIoeBDvggd_IK6shDw2v9DzR9ZGQ3KzD0NNTVVNd4-4p2M1YP98xJcdG7HPSUcbT3dvYm6wVdcW1HCgqD_UQWhCUz3X6jQKDaHAemfadNOMMm2CXxLIy3TXRnRC7VYroL9qNsk9yczdykxWMiXJSdbAczeRQhbuxT3sAiKl-5FFwtEuAQGSu2fIS3f3X4DVNlbwhyxv0L9W0gJ_51JKQTjmaKIMea_pQZRmtTqIcWh4fNFg00kU5pf3fecX4NTdY5BH0BPkbOj1Zq4FLt9oZgVc-Ft2WfnpEBvtXaVJlfhRmeVzo5vTKdYd62ECgd5Cnw-8Y6_N4x8"><script type="text/plain">
+      <idyl-code-block data-ide="p1=ybBtkYVQy0oDQRD8laZPCYRNRM1hFz_AL_Dgeghkkh3YnRUzYZUQMKIoeBDvggd_IK6shDw2v9DzR9ZGQ3KzD0NNTVVNd4-4p2M1YP98xJcdG7HPSUcbT3dvYm6wVdcW1HCgqD_UQWhCUz3X6jQKDaHAemfadNOMMm2CXxLIy3TXRnRCx61WQH_VbJJ7kpm7lZmsZEqSk6yB524ihSzci3vYBURK9yOLhKNdAgIkd8-Ql-7uvwCrbazgD1neoH-tpAX-zqWUgnDM0UQZ8l7TgyjNanUQ49Dw-KLBppMozC_v-84vwKm7xyCPoCfI2dDrzVwLXL7RzAq48LfssvLTITbau0qTKvGjMsvnRjenU6w71sMEAr2FPh94ba_N4x8"><script type="text/plain">
 use gui;
 
 main() {
@@ -82,7 +82,7 @@ main() {
       <p>Запустите пример выше — и окно получится белым, с серыми кнопками. Это <strong>тема по умолчанию</strong>: намеренно скучная, чтобы не спорить с вашими собственными цветами.</p>
       <p>Но окно умеет выглядеть и иначе. У <code>gui.Window</code> есть свойство <code>theme</code> — одна строка, которая перекрашивает <strong>сразу все виджеты внутри окна</strong>:</p>
 
-      <idyl-code-block data-ide="p1=DcWis12ST07CQBTGr_IyK0hIAUUWEDfuPIELa0ylhU7STg1MUwghAWJ0Y6IewJjoBapS0iDoFd5cwZP4pqRY7aL9-nt_-r43HbMu95wBa52O2aUlXdZivsWFwe2RxypMOkNJKBw40At52xSm0OFSGcamALqIGidc2EEEERftLSRlRNyWLhxCo1YrUNfhPVcS3vuDJZeeQ9Rk-KwecI0b_MQE6LbS0mTFXNfxt7l23-qEnkVRHYNqFb6v73XRgopiUDM1V9OsRwzUM8GNusNEzQHf6DFTt1qkuNCuci9HoZSBgAuZeyFlDLOBC2D0H-Ru680i3bndbxao3unW6yPGuKTJ0t14mdNfr5Ztn3dc7tklKiwXljBwg6ikwcQUbHJWYcLyHToofCJnU7KVre-dZKyuMFU32jAtIsNfhFP8oJel_irppJXTta6HBh19tx_4uuOLLsbXLG8Fx_RfeDz0KYHnssXqRtM4YJMf"><script type="text/plain">
+      <idyl-code-block data-ide="p1=D4Mc6l2ST07CQBTGr_IyK0hIBSVdlLhx5wlcWGMqLXSSdmpgmkIICRCjGxP1AMZEL4BKSYOgV3hzBU_im5JitYv26-_96fvedMQ6PPD6zDodsUtH-sxiocOFwd1hwGpMegNJKO570I15yxa20OFKFUa2ALqIGidcuFECCRetLSRlJNyVPhxCs14vUd_jXV8S3v-DJZeBR9Rm-KwecI0b_MQU6LbS0mblXN8Lt7luz2nHgUNRHYO9Pfi-vtdFCyqag5qqmZrkPeZAPVPcqDtM1QzwjR5TdatFhgvtqvByFEsZCbiQhRdSxiAfuASG_0HhtmGW6c7tgVmieqdbr484xyVNlu3Gy53-enVc97zt88CtUGG1tIS-HyUVDca2YOOzGhNO6NFB4RM5m5CtfH3vJOfqCjN1ow3TInL8RTjDD3pZ6q-STq2CrnU9NOnoO70o1B1fdDG-5nkrOKb_IuBxSAm8kBZrGKZhsvEP"><script type="text/plain">
 use gui;
 
 main() {
@@ -124,7 +124,7 @@ main() {
 
       <p>Незнакомое название темы — честная ошибка, и она сама перечисляет весь гардероб:</p>
 
-      <idyl-code-block data-ide="p1=18sju0WQQUrDQBiFr_Lzr1ooKS7qIsEDeAIXjotAp2YgMxGTECUEtAgueggXXqBWIm1t6xX-uZFvKsVZDO__5r3HzLQ8M7kuOb5u-S6tMo7ZpsZFZvqY84gr_VAB1aWm29okyikXjgdDapUjLNDoyrhp0VBjXPIHoaIq01bTBSmWvfRywH6QlV_IRnECz3hMfi5L2QJvguxl5xcUzH7-X1NmRTMYordTjrubEbvUatxI3uB7khXSPckn5NK_yNq_Aj8fS4F_gNfyjeEL9XvoPj7RXcjTBG-c3Rc2NL6HsHwcfVu6xAfkprYwmJOM-Sw6jybc_QI"><script type="text/plain">
+      <idyl-code-block data-ide="p1=1Y2d4kWQQUrDQBiFr_Lzr1ooKS7sIsEDeAIXjotAp2YgMxGTECUEtAgueggXXqBWIm1t6xX-uZFvKsVZDO__5r3HzLQ8M7kuOb5u-S6tMo7ZpsZFZvqY84gr_VAB1aWm29okyikXjgdDapUjLNDoyrhp0VBjXPIHoaIq01bTBSmWvfRywH6QlV_IRnECz3hMfi5L2QJvguxl5xcUzH7-X1NmRTMYordTjrubEbvUatxI3uB7khXSPckn5NK_yNq_Aj8fS4F_gNfyjeEL9XvoPj7RXcjTOd44uy9saHwPYfk4-rZ0iQ_ITW1hMCcZ81k0iSbc_QI"><script type="text/plain">
 use gui;
 
 main() {
@@ -143,7 +143,7 @@ main() {
       <h2>Добавляем кнопку</h2>
       <p>Кнопка создаётся так же, как окно — через объявление переменной типа <code>gui.Button</code>:</p>
 
-      <idyl-code-block data-ide="p1=fp5anVVRzU7CQBB-lcmeICG1KHKg8eLNJ_Bgjam20E3arZFtqiEkEk08Eh9APfgC9aeI_JRXmH0jZ6mFsoft7DfffPNNZ8C6PPD6rHM2YNeO9FmHhQ4XBnfvAtZg0ruVBMV9D3oxt2xhC52u1WFgC6BDqHHKhRslkHBhFSBFhvS90IMjsJmWCngc2qySTrgrfUq3TLOC-h7v-ZLggx1YchkUWviKM1xiDmoERYQr-ub4u1bfejqOpYwEXEphQXn29qiMuD_4jal6xkVFQj0UtVRg6KGLbi-Y4gQXOAW6Mlyq8WYITSyHaO6bFXQzRMvcWNJTOK57ceXzwK0Rq26VlshMjh_U6BPnakxddm0BhSnQa41t1fp-lNTq1GBoCzY8bzDhhB6tCt8wU_cklmMG-EVhqh5xqp4IHq1_FcErgqc4p8dEj0Vx1inRha6HNi2_exOFWvFdF5NFzZvByf86iVBulkhNo20csuEf"><script type="text/plain">
+      <idyl-code-block data-ide="p1=fNjkxFVRzU7CQBB-lcmeICGlKOFA48WbT-DBGlNtoZu0WyPbVENIJJp4JD6AevAF6k8R-SmvMPtGzlILZQ_b2W---eabzpD1eOANWPdsyK4d6bMuCx0uDO7eBazBpHcrCYoHHvRjbtnCFjpdq8PQFkCHUOOUCzdKIOHCKkCKDOl7oQdHYDMtFfA4tFklnXBX-pRum2YF9T3e9yXBh3uw5DIotPAV57jCHNQYigjX9M3xd6O-83QcSxkJuJTCgvI0m1RG3B_8xlQ947IioR6KWiow9NBFtxdMcYpLnAFdGa7UZDuEJpZDtA7MCrodom1uLekpHNe9uPJ54NaIVbdKS2Qmxw9q9IkLNaEu-7aAwhTotcF2agM_Smp1ajCyBRudN5hwQo9WhW-YqXsSyzED_KIwVY84U08Ejze_iuA1wTNc0GOqx6I465boUtdDh5bfu4lCrfiui8mi5s3h5H-dRCg3S6SW0TE6bPQH"><script type="text/plain">
 use gui;
 
 main() {

@@ -39,7 +39,9 @@ for (const dependency of [
   'gifuct-js',
   'jpeg-js',
   'js-binary-schema-parser',
+  'jsqr',
   'pako',
+  'qrcode-generator',
   'restructure',
   'sql.js',
   'tiny-inflate',
@@ -51,7 +53,7 @@ for (const dependency of [
 ]) {
   const source = path.join(rootDir, 'node_modules', dependency);
   if (!fs.existsSync(source)) {
-    console.error(`Image dependency was not found: ${source}. Run npm install first.`);
+    console.error(`Extension dependency was not found: ${source}. Run npm install first.`);
     process.exit(1);
   }
   fs.cpSync(source, path.join(packagedNodeModulesDir, dependency), { recursive: true });
@@ -61,6 +63,9 @@ for (const [dependency, relativePath] of [
   ['gifuct-js', 'demo'],
   ['js-binary-schema-parser', 'example'],
   ['pako', 'dist'],
+  ['qrcode-generator', 'experiment'],
+  ['qrcode-generator', 'test'],
+  ['qrcode-generator', 'web-test-runner.config.mjs'],
 ]) {
   fs.rmSync(path.join(packagedNodeModulesDir, dependency, relativePath), { recursive: true, force: true });
 }

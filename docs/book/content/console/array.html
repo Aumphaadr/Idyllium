@@ -2,7 +2,7 @@
       <h2>Проблема: много однотипных данных</h2>
       <p>Представим, что у вас есть семь чисел, и их нужно вывести:</p>
 
-      <idyl-code-block data-ide="p1=6PsG1HXRwUrDMBjA8Vf5-E4bjGLdVrXFB_AZ7A5Zm85Amo41Q0cpbKcd9grefAEVBiKKr5C8kV9EMYclp_D7f4SQdFgJyVtMbztcMn2HKdZMqEiUG4kj1PxBE61bDkWj2kbyLFe5ciODIXS5AlpCaWBwDedX2T_MCS4nHhQEceJBSTCeesAJJmMPKoLkzIOFO-Pi5wqOfq8U3a-E5lIN2DA7HeahUIRCGQo8FKpQWLjQ5wr72QgVqzk9qHk0z3Znd-bNvNpDCubLbmn_YY52CzE9fLVqajf3ZPfmaF7MJ9V3uKFfkWJd04D426YYR0k0xf4b"><script type="text/plain">
+      <idyl-code-block data-ide="p1=6r24jXXRwUrDMBjA8VcJ32mDUew2q7b4AHsG6yFr0xlIv8qasUkpbCcPvoI3X0CFgYjiKyRvtC-iLIclp_D7f4SQdFBJJVpIbzq45_oOUqi5xEiWDwpGoMVGE61awYoG20aJLMcc3chgyLocGS2JmnF2zcZX2RHmBJdTDwqCOPGgJJiceyAIphMPKoLkzIOFO-Pi9wqO_q4UrZdSC4UDPsxOh3koFKFQhoIIhSoUFi70OUJ_OwLktaAHNc_m1e7sznyYd_uUMvNjt7T_Mnu7ZTE9fLVsajf3Yh_N3ryZb6qfbEa_ouSqpgH5v00hjpIogf4A"><script type="text/plain">
 use console;
 
 main() {
@@ -60,7 +60,7 @@ array<int, 7> nums = [29, 84, 16, 35, 43, 60, 17];
       <p>Длина массива фиксирована и не может быть изменена после объявления.</p>
       <p>Кстати, количество ячеек не обязано быть «магическим числом» — сюда отлично встаёт именованная константа из прошлого урока. Обычная переменная не подойдёт (размер должен быть известен раз и навсегда), а константа — пожалуйста:</p>
 
-      <idyl-code-block data-ide="p1=g5M8rzWQvWrDMBSFX-VypwSMcf6c1GkLhS6dOxXLg2kUKrDlYCu0wRiSqUP7CN26dExTAiE06Stcv1GvHCLEkdB3dA5SiVOVyAKDsMRZbJ4wwDRW2lWTRYIOGvli-GheSHjMdJElciy00NbSakMpNPCwxIDSBm5vHu7hCobjE4jzPF5cMnAacg2FkbOCDWG_63kODDpWeyOrvmd12Lc6umhoz_Oipu5cwvXuc66MTHRLIH3Rmn7oSBtoJh3rFe3rJW153dKhfqdtAAKdU23oR21Oq4TGKnJQx6nkl9EHresVX9jRpn4LgP44YEe_HLKELv_ANM9S6_usXzn0mw5M93DH35OoecoGdd4G2HF9d4DVPw"><script type="text/plain">
+      <idyl-code-block data-ide="p1=gdWC9jWQzUrDQBSFX-VyVy2EkP6Y1lQFwY1rV5LJIugUB5JJSaZoCYF25UIfwZ0bl7USKMXWV7h5I--kdBjODPOdOYeZEqcqkQUGYYmz2DxhgGmstKseFwk6aOSL4aN5IeEh00WWyInQQltLpwul0MDDEgNKG7i5vr-DSxhNjiDO83hxwcBpyRUURs4KNoTDvuc5cNazOhhb9T2ro6HV8XlLB54XtXWnEq53n3NlZKI7AumL1vRDB9pAO-nQrGjXLKnmtaZ98051AAKdY23oR11Oq4TGKnJQx6nkl9EHrZsVX9jSpnkLgP44YEu_HLKEPv_ANM9S6_tsXjn0m_ZMd3DL35OoecoGddoG2HN918fqHw"><script type="text/plain">
 use console;
 
 main() {
@@ -99,7 +99,7 @@ array<int, 7> nums = [29, 84, 16, 35, 43, 60, 17];
       <h2>Сравнение с переменной: создание, редактирование, вывод</h2>
       <p>Всё, что вы умеете делать с переменной, у массива работает поячеечно — а вывести можно даже весь массив разом:</p>
 
-      <idyl-code-block data-ide="p1=H8KA6YWSz07CQBDGX2WyJ0ia8reIRUn05oVwbzk0WmKTdjFQooSQgB48cOAFvPkCiDQUpPgKs2_kbLExAmKbpu1k5vd93-72WdNx7Q7TjT67s_xbpjPPcrjq3PRcpjDffvCp1O3YcN3inZZrV0xuctmSSkPf5ECXw324qEAmA2KEG1zgHKcYYYgB4CcGYogBrumJ6N7gUgFqiXAqnuOabDuH7BZltdtW74yACmjZKlz-QV3T9IjKIc5wCvRaUDtgJJ7wg6BL6TFxViN6oXwYJEZAIyv6XyQ1XO_YE5M9a8Uq1Ilq5E8VKBcVyJUUKGiNSiIrJbXcVlKGl4Ir8UisIRmYHV2dLaFuZBsEOcn_DxGT2OmSYoQ7K5P4-d469b7t-LbLU7V0jMWZGFPbBudHnOzO1vdnZ6QX4Dtu9uQPAox8Y4_xKwTtCgEiShxQYrlna8ibfGByNmgojFueTWcSX360xFinCBQglAHEEAp0dpvtlif7XmP0W7xcK7iig-06XY8anORTZzm1pGps8AU"><script type="text/plain">
+      <idyl-code-block data-ide="p1=HYQ-sIWSz07CQBDGX2WyJ0ga_oNYlERvXgh3yqHREpuUxZQSJYQE9OCBAy_gzRfASkPBFl9h9o2cLTZGitimaTuZ-X3ft7sj1jEto8_U1ojd6c4tU1lXN3nGvBlaTGGO8eBQadA34LrH-z3LqGlc47IllYaRxoEukztwUYNsFsQUt7jCJS4wRB89wE_0xAQ9DOgJ6d7iWgFqCXEhnqOabDuH3A6l27Y-PCOgAuVcHS7_oAY0PaWyjy4ugF4ragcMxRN-EHQtPcbOGkQvVg-DxBRoZEP_q7iGwZ49MU9YK9WhSdRW4VSBakmBfEWBYrldi2WlZDm_k5ThpeBGPBJrQgbco6uzIzRbuTZBTgr_Q8Q8crqmGP7eysR-vrcuc2-bjmHxVCMdYdEVM2rb4vKIk_3ZZnLWJT0P33GbkD8IaBXaCcavELQrBAgpsUeJ5Z4FUND4WONs3FYY17sGnUl8-dESM5UiUABfBhATKNLZ7di9rux7jdBv0XJt4IoOtmUOutRgxp8qy2cqmQobfwE"><script type="text/plain">
 use console;
 
 main() {
@@ -129,7 +129,7 @@ main() {
       <h2>Нумерация ячеек</h2>
       <p>Ячейки массива нумеруются <strong>с нуля</strong> — программисты вообще обожают считать с нуля. Поэтому <code>P[2]</code> из прошлой секции — третья по счёту ячейка:</p>
 
-      <idyl-code-block data-ide="p1=w_1Tin3QwUrDQBAG4FcZ5tTCEpomqZpW79JHSHJYdEsXNpOSbNESAu3Jg6_gzRdQoSCi-Aq7b-Sk6NHsadjvnzn8La60UQ2mWYsbadeYYik1Bfp2Z1CgVfeWv7aNgpuKmsqoeU459ZHRGNqcgJ-sa7lbaLICZlewhEvIzkMBcSIgigRMzwRcTNji4rTcr_weC-5qbZWh0TKbFOP5fxYO2HTAogGLByw5WZcTdoVAkqXiDtyTe_EHf3Dv7s0_puC-_Z7nT3f0e4i5q1VdlX3u2T-4o3t1X6wfcM1FGr0tOaD_xhTDYBYk2P0A"><script type="text/plain">
+      <idyl-code-block data-ide="p1=wbvt033QwUrDQBAG4FcZ5tTCEpomjZpW79JHSHJYdEsXNpuSbNESAu3Jg6_gzRdQoSCi-Aqzb-Sk6NHsadjvnzn8La60UQ2mWYsb6daYYim1DfTtzqBAp-4df20bBTeVbSqj5rnNbR8ZjaHNLfCTdS13C22dgOQKlnAJ2XkoIJ4JiCIB0zMBFxO2uDgt9yu_x4K7Wjtl7GiZTYrx_D8LB2w6YNGAxQM2O1mXW-wKgVaWijugJ3rxB3-gd3rzjynQt9_z_ElHv4eYu1rVVdnnnv0DHemVvlg_4JqLNHpbckD_jSmGQRIk2P0A"><script type="text/plain">
 use console;
 
 main() {
@@ -153,7 +153,7 @@ main() {
 
       <p>Если в массиве 6 ячеек — они пронумерованы от <code>0</code> до <code>5</code>. А что будет, если попросить ячейку с индексом 6?</p>
 
-      <idyl-code-block data-ide="p1=Rx20CzWOwUrDQBCGX2WYUwtLsLZJNVbv0kdIclh0iwubSUm2aAmB9tRDX6G3voAKBZGKrzD7Rk5E5_Qz3__P_C0urDMNplmLS-2fMMVSW4rs49qhQm9evKxWjYGHiprKmZuccuotgyG0OYGMrmu9nlnyCpI7mMMtZFcjBZNYwXis4HKq4PpC2KT4DfeRv2PRc229cTSYZ0kxFNrlhF2hkHRp5C8f-DVsw5Y_-D3sU-DvsBF95lPYQCz9FnVV9r5j2PGJ3_hL6CfcS3lnV6UY7L9McRQlUYzdDw"><script type="text/plain">
+      <idyl-code-block data-ide="p1=RVsKUjWOwWrCQBCGX2WYk8ISatW0jW3v4iMkOSztShc2k5KsVAkBPXnwFbz5AloQSmnpK8y-USelzulnvv-f-RucW2dqTNIGX7V_wQQLbSmyzyuHCr1ZelktagNPJdWlM5OMMuosvT40GYGMriq9urfkFcSPMIMHSG8HCkZjBcOhgusbBXdXwkb5X7iL_B-L3irrjaPeLI3zvtA2I2xzhaQLI395z8ewCRv-4PewS4B_wlr0F5_DGsbSb16VRec7hC2f-cTfQj9hKuWdXRRisBeZ4CCKoxjbXw"><script type="text/plain">
 use console;
 
 main() {
@@ -172,7 +172,7 @@ main() {
       <h2>Преимущество: перебор циклом</h2>
       <p>Помните программу из начала урока — семь переменных и семь <code>writeln</code>? С массивом она сжимается до нескольких строк:</p>
 
-      <idyl-code-block data-ide="p1=CslF4z1PzUrEMBB-lWFOXQxl6-622q7efYa2h6ApBpJU0hRdSmH35MFX8OYLqLAgovgKyRs51dVhYP6-b76ZARupRId5OeANd9eYo-bSxPJqo5ChE3eOWn0n4LI1XatEUZnKTJBoBkNlgIxbyzdraRyD7BxMrzs4g_L4lMHJkkGSMlisGCwXDNI51Vld_PKa1kJENJCEnxcU1pAVP5WEI0j-BSY7yMe3VjqhTDTJlLKeHXaNlSHHsWZouBZ0s3_0z2EXdv7Nv4aHHPxX2FL-4fdhCyn91thWT7incO_3_sV_0vQdLuhxJXtNAPmX5pjEabzC8Rs"><script type="text/plain">
+      <idyl-code-block data-ide="p1=CI_7uj1PzUrEMBB-lWFOXQxl666ptqt3n6HtIWjKBtJU0hRdSmH35MFX8OYLqLAgovgKyRs51dVhYP6-b76ZAWulZYdZMeCNcGvMsBHKxOp6o5Ghk3eOWn0n4ao1XatlXprSTJBoBkNpgExYKzYrZRyD9AJM33RwDsXxGYPTJYOEM1icMFguGPA51WmV__Lq1kJENFCEn-cUVpDmP5WCI0j-BSY7yMe3VjmpTTTJFKqaHXaNpSHHsWJoRCPpZv_on8Mu7Pybfw0PGfivsKX8w-_DFjj9Vtu2mXBP4d7v_Yv_pOk7XNLjWvUNAdRfmmES85jj-A0"><script type="text/plain">
 use console;
 
 main() {
@@ -198,7 +198,7 @@ main() {
       <h2>Массивы других типов</h2>
       <p>Массивы не ограничены типом <code>int</code>. Соберём рюкзак искателя приключений: названия инструментов, их вес и отметки «взято с собой»:</p>
 
-      <idyl-code-block data-ide="p1=04vxNX1SwU7CQBD9lcmeIGk2EUQNqHe_gRJTdIFNyta0S5AQklIPHjQx8WSMJ_kBRImIAr8w-0fOtmjwgE3a7HTfm3nv7fZZQ_oiYuVqn114usXKrO1JxeV5z2cO0-JS069OJOAsUFHgi4qrXGUhuTz0XQX0eGHo9Q4jHUrVdKB4DDoI_AiOoOoyfMSZiXGOY5c5QPUzLnGFSxOv6xG-UXWdIWqVzY4NP_B02rArZLOlbcciLzmwywsO7PCDv_A6TU3RUp3WvaZF67AjHMi-Dc-PRC2VbzlrO7wbSi18lSMpD7gwQ5OY2FzhF06pSsxNGazQ1FG-spV6j1MzhBy5eM1njEzyv5R3c2cSXAIxzZBieaH3I2NnFraxUzXVQs0GCDixsynlZGPu7yYJcgAXNIVSJnM4xk8c0-oWbPDkc8w5d5kdNXAVG9Qcpry2oEPHpxRIrXFic8AVHeTMJmNi2KfL0QiDtsWN6PimpH5Bu3M4oZvjy06bAPJnWWY7fI-X2OAb"><script type="text/plain">
+      <idyl-code-block data-ide="p1=0c1PbH1SwU7CQBD9lcmeIGk2ERQNqHe_gRJTdIFNyta0S5AQklIPHjQx8WSMJ_kBRImIAr8w-0fOtmjwgE3a7HTfm3nv7fZZQ_oiYuVqn114usXKrO1JxeV5z2cO0-JS069OJOAsUFHgi4qrXGUhuTz0XQX0eGHo9Q4jHUrVdKB4DDoI_AiOoOoyfMSZiXGOY5c5QPUzLnGFSxOv6xG-UXWdIWqVzY4NP_B02rArZLOlbcci33Nglxcc2OEHf-F1mpqipTqte02L1mFHOJB9G54fiVoq33LWdng3lFr4KkdSHnBhhiYxsbnCL5xSlZibMlihqaN8ZSv1HqdmCDly8ZrPGJnkfynv5s4kuARimiHF8kLvR8bOLGxjp2qqhZoNEHBiZ1PKycbc300S5AAuaAqlTOZwjJ84ptUt2ODJ55hz7jI7auAqNqg5THltQYeOTymQWuPE5oArOsiZTcbEsE-XoxEGbYsb0fFNSf2CdudwQjfHl502AeTPssx2eImX2OAb"><script type="text/plain">
 use console;
 
 main() {
@@ -224,7 +224,7 @@ main() {
     <div class="docs-section">
       <h2>Итог: что нужно знать о массивах</h2>
 
-      <idyl-code-block data-ide="p1=8zpAhI1SzUrDQBh8lY89pRhjqrbWVgWP4qX3tEjQFBeSjaQRlVKwKnrwUPDixYPiwasWQ2u1-gq7b-RsWrUVFZfA5htmZ76_Bqtx36uzotNgO268zYoscLmw-NaBz0wWe_sxoN26R5uhqIe-V6oIHUWu2AoDBBWh-UaGGhVBODMzJG_kq-zKR3kvB7InE1ItUseyj7ibYgN1Ll9kjxAO5L06k4kmqrYGhypuFLkHS1zEJuVWqEzL5MzOm7SYNSk_B8w2aaFQTe3_MEWUqBPgz-roT1MybMvW9GfVppofunFmPI8UMamwQusTltfQ0IZ9yPfUIYw6X_bt1OIJZY9qKjt2FYXM5iY07vA2Gb35nhoB7f6ghL7QKqTKTnayB5ewf9P14v2HqDrF1Qf0Kl-GzFoYkaE1ODTsEq4lKpTSiNMUZT9nqc-6w3XWw3lbm5Hnxt5G2hBjGpOYy5SG3OZ4HhfodQeGj_90z_3mPlo6ay_isecLo4xsxhzxsWbVZMINPKypvEL3WqoFy446L5J8w1B6GHCiDqmAda5FYaB5t2lHH9IO9WkNu-7z3QAE_vFbZFkrb-VY8x0"><script type="text/plain">
+      <idyl-code-block data-ide="p1=8Xz-3Y1SzUrDQBh8lY89pRhjqrbWVgWP4qX3tEjQFBeSjaQRlVKwKnrwUPDixYPiwasWQ2u1-gq7b-RsWrUVFZfA5htmZ76_Bqtx36uzotNgO268zYoscLmw-NaBz0wWe_sxoN26R5uhqIe-V6oIHUWu2AoDBBWh-UaGGhVBODMzJG_kq-zKR3kvB7InE1ItUseyj7ibYgN1Ll9kjxAO5L06k4kmqrYGhypuFLkHS1zEJuVWqEzL5MzOm7SYNSk_B8w2aaFQTe3_MEWUqBPgz-roT1MybMvW9GfVppofunFmPI8UMamwQusTltfQ0IZ9yPfUIYw6X_bt1OIJZY9qKjt2FYXM5iY07vA2Gb35nhoB7f6ghL7QKqTKTnayB5ewf9P14v2HqDrF1Qf0Kl-GzFoYkaE1ODTsEq4lKpTSiNMUZT9nqc-6w3XWw3lbm5Hnxt5G2hBjGpOYy5SG3OZ4HhfodQeGj_90z_3mPlo6ay_isecLo4xsxhzxsWbVZMINPKypvEL3WqoFy446L5J8w1B6GHCiDqmAda5FYaB5t2lHH9IO9WkNu-7z3QAE_vFbZFkrb-VZ8x0"><script type="text/plain">
 use console;
 use random;
 
@@ -266,7 +266,7 @@ main() {
       <h2>Бонус: типичные ошибки</h2>
       <p>Операции, которые работают с переменной, <strong>не работают со всем массивом сразу</strong>. Попробуем сравнить массив с числом:</p>
 
-      <idyl-code-block data-ide="p1=b__cI0VQwUrDQBD9lXFOKYTUqq021d699d7tIegGF5KNJClaQqA9KdiD3kTEixePUQgEG-svzP6Rk1ZxWJbZN2_evJ0MfRXIBN1xhpdeeoEuhp7SjjqfBWhjKq9ThqaJhLNIJ1EgB0IL3VCsFmRCA4cXx97sWOnUhu4QRnAC48MjG_odG3r7jO3asHcw2TQ2dOWDNYIh46wA7TbQC73RIz3QE927YBZmTgV90BdVfBdUUg2clFxYAtVUcLJoakwFc0MVv1a0pnor38SvV-cqVqkMtCWQ1de0MktzS-WOwNZgS86F5oP5xEbthZK_Ss__A8ydC_TNdioeW5o59HklfhyFDe-VR5f0vrH5Cae8r0BNQyaov9TFjtNzupj_AA"><script type="text/plain">
+      <idyl-code-block data-ide="p1=bbliekVQTUvDQBD9K-OcUlhS60e1qfburfduD0ETXEg2kqRoCYH2pGAPehMRL148pkIg2Fj_wuw_ctIqDssy--bNm7eToa8CL0FnlOGVm16ig6GrtK0upgEKTL2blKFJ4sF5pJMo8PpSS91QrBZkUgOHG8fu9ETpVMDhAIZwCqOjYwG9joDuPmO7AvYOxpvGhq58sIYwYJwVoN0GeqV3eqJHeqYHB8zczKigD_qiiu-CSqqBk5ILC6CaCk7mTY2pYG6p4teK1lRv5Zv49Wpfxyr1Am1JZPU1rczC3FG5I7HV35JzqflgPhao3dDjr9LL_wBz7wB9s52Kx5ZmBj1eiR9HYcN749ElLTc2P-GM9xWoScgE9Zc62LG7dhfzHw"><script type="text/plain">
 use console;
 
 main() {
@@ -282,7 +282,7 @@ main() {
 
       <p>Компилятор отказывается: «больше 50» может быть число, но не коробка с пятью числами. То же самое со сложением:</p>
 
-      <idyl-code-block data-ide="p1=kSnCP0WQMU_DMBCF_8rJUyustIG2QArsbN2bDhG4wlLioCQVVFGkZmIoA2wIIRYWxlIRqWoD_IXnf8QVgfByz8-fn-4uF2MdqlR4w1xcBtmF8EQUaOPo82kopMjUdcbWJFV0Fps0DlXfN77ZIo0m5b4hPkGSBNMjbTJJ3RMa0DEN9w8kHbqSenvstSXtdkY_H7f4b5BzlehMNQa0Q51mn1otwjNe8YB7POLOI1tijQ0WeLdzLLlWqIlFZUt7S6ixYFFihSWjZG-w4tsGn6h9U_hGFCMpTBApbh9P_7Cde4QvO2Ndc9aM3DbPOU7iaAu-cE6FN3zw85pOeQmhnkQM6D_pCdfpOV1RfAM"><script type="text/plain">
+      <idyl-code-block data-ide="p1=k298ZkWQQUvDQBCF_8qwpxZD2miNmqp3b703PQTd4kKykSRFSwg0Jw_1oDcR8eLFY1sMlDbqX3j7j5yI4l7m7dtvHzOTi7EKZSq8YS6uguxSeCIKlLbVxTQUlsjkTcbWJJV0Hus0DmXf175ukFabcl8TnyBJgumx0plF-6c0oBMaHhxadORY5O6x17Votzf6-djgv0H2daIy2RrQDvXafep0CC94wyMe8IR7j0yJDbZY4N3MseJaoSYWlSnNHaHGgkWJNVaMkrnFmm9bfKL2deFrUYwsoYNIcvt4_ofN3CN8mRnrmrNm5HR5znESRw34yjkVlvjg5w2d8RJCNYkYUH_SE47t2q4ovgE"><script type="text/plain">
 use console;
 
 main() {
@@ -296,7 +296,7 @@ main() {
 
       <p>А вот с <strong>отдельной ячейкой</strong> обе операции работают отлично — ведь в ячейке лежит обычное число:</p>
 
-      <idyl-code-block data-ide="p1=nKg1YoVRTUvDQBD9K-OcEgxpo_1MtXfxYO9JDkFTXEi2kqRoKYUWDwoVxLs3_0AqLdR-6F-Y_UdOUovgxTksO7PvPd6bHWJXhEGCtjPEGz-9RhsjX0hTXA1CNDAN7lIe9ZMALnsy6YVBy5WuzCGaDkNXApcfx_7gRMjUgGobOnAKTr1hQNMyoHbMs7IBRxWvIOZw0QWt45Q9aPMTi0CpBBfnNqiJGlNG77SlJZ8ZLWgD9Elz2qp7UM_qgScftOJGqzd27J1iXj_2zNtYpEEoNRfphclr9aQeaXHgot7agUd7H38ZHcfy4BAqeuvXEa1ozU7mavqfo6ZVcF3J-jjyDJR-FPDq6JUyTjbJM6mpDfTFKZe0oYUag2XxjrtxL8qBb4XcrIi_gjP-gFD0IwaI_dVGy6yZVRx9Aw"><script type="text/plain">
+      <idyl-code-block data-ide="p1=nu6LO4VRTUvDQBD9K-OcUgxpo7UfqfYuHsw9ySFoggvJVtIULaXQ4kGhgnj35h-I0kDth_6F2X_kJLUIXpzDsjP73uO92RGGIgr6aDkjvPbTK7Qw9oU0xOUwQh3T4Dbl0aAfwEVP9ntR0HGlKwuIVoGRK4HLTxJ_eCxkqsNRF2w4AafZ0qFt6tA45FlNh4O6VxILuAhBs52aB11-YhGoVuH8zAI1VRPK6J02tOAzo5zWQJ80p426A_Wk7nnyQUtutGZry94qFvVjz7hJRBpEUnORnpm8Uo_qgfI9FyudLXi88_GXYTumB_tQr3R-HdGSVuxkrmb_OWqbJdeVrI9jT0fpxwGvjl4o42TTIpOaWUBfnHJBa8rVBEyTdxwmvbgAvpZyb2X8JZzyB0RiEDNA7K4WmkbDaOD4Gw"><script type="text/plain">
 use console;
 
 main() {

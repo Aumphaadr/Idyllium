@@ -179,7 +179,7 @@ import {
 import { parseIdylliumStyle } from './style';
 import { hashAdler32, hashCrc32, hashFnv1a, hashSha256Bytes, hashSha256Hex } from './hash';
 
-export const IDYLLIUM_VERSION = '1.6.5';
+export const IDYLLIUM_VERSION = '1.6.6';
 
 /** Где выполняется программа, если хост не сказал явно. */
 function defaultRuntimePlatform(): string {
@@ -3374,9 +3374,7 @@ async function stepGuiTimer(timer: RuntimeObject, deltaTime: number): Promise<bo
   const callback = timer.on_tick;
   if (typeof callback !== 'function') return false;
 
-  const interval = typeof timer.interval === 'number' && Number.isFinite(timer.interval)
-    ? Math.max(1, Math.trunc(timer.interval))
-    : 1000;
+  const interval = timer.interval as number;
   const elapsed = (typeof timer.__elapsedMs === 'number' ? timer.__elapsedMs : 0) + Math.max(0, deltaTime * 1000);
   timer.__elapsedMs = elapsed;
   let changed = false;

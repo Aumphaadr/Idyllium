@@ -208,10 +208,20 @@ async function validateBrowserBundle(source) {
   // Сквозная проба: собранное ядро обязано скомпилировать и ВЫПОЛНИТЬ
   // программу — сборщик, потерявший модуль рантайма, падает здесь, а не
   // у первого ученика (страж введён при переезде на esbuild, 2026-08-29).
+  const clickWav = fs.readFileSync(path.join(rootDir, 'packages', 'docs', 'book-assets', 'click.wav'));
   const prepared = await context.Idyllium.prepareIdylliumBrowserProgram({
     entryFile: '/workspace/main.idyl',
     files: {
-      '/workspace/main.idyl': 'use console;\n\nmain() {\n    console.writeln("сборка жива: ", 2 + 2);\n}\n',
+      '/workspace/main.idyl': `use console;
+use audio;
+
+main() {
+    audio.Sound click;
+    click.load_from_file("click.wav");
+    click.play();
+    console.writeln("сборка жива: ", 2 + 2);
+}`,
+      '/workspace/click.wav': { bytes: new Uint8Array(clickWav) },
     },
   });
   if (!prepared.compilation.success) {
@@ -223,6 +233,12 @@ async function validateBrowserBundle(source) {
     : null;
   if (output !== 'сборка жива: 4\n') {
     throw new Error(`bundle smoke program output mismatch: ${JSON.stringify(output)}`);
+  }
+  // У учебного PCM WAV длительность равна размеру данных, делённому на байты в секунду.
+  const expectedDuration = clickWav.readUInt32LE(40) / clickWav.readUInt32LE(28);
+  const [sound] = prepared.runtime.getAudio();
+  if (sound?.properties.duration !== expectedDuration || sound.commands[0]?.action !== 'play') {
+    throw new Error('Browser audio did not load and play the lesson WAV with its expected duration');
   }
 }
 

@@ -13,7 +13,7 @@
       <h2>Забыли <code>win.add_child()</code></h2>
       <p>Самый частый промах — создать виджет, но не добавить его в окно или контейнер. Виджет существует, но его не видно. Это «молчаливая» ошибка: компилятор не жалуется.</p>
 
-      <idyl-code-block data-ide="p1=6YZQc02QwUrDQBCGX2WcUwJlawU9JHjx5hN4MCLRbM1CshGzIS0h0JMKXnwGfQBbMRiqsa8weQWfxEm0tgsLwz__t_PvFDhWkUzROS3w2jchOhj7SgsVTCMcoJETw1KWSrjKlOtpT3dty4bC08CHVXGidJDkkCvt_opcCRPKWMIheNg9Faks9tDdMEeZMYmGC7NmuBLdtB6hF6CGKnqlmt74ftKS5v98Z52wb293S5huC8Nhn8EPgvPLUEWBxQ7bhe_bR6B3mtOifaAPqnc2cdMwyS2b8dLTWJ4NUPux5J_TE49fUd3eUcNQBfTV3rO04ES1A7RqZ32-qp3BiBc2vkniDntmoGJXw90lHP-tgA3rbbBpJA7EPpY_"><script type="text/plain">
+      <idyl-code-block data-ide="p1=68DuKk2QwUrDQBCGX2WcUwJlaz30kODFm0_gwYhEszULyUbMhrSEQE8qePEZ9AFsxWCoxr7C5BV8EifR2i4sDP_8386_U-BERTJF57TAa9-E6GDsKy1UMItwgEZODUtZKuEqU66nPd21LRsKTwMfVsWJ0kGSQ660-ytyJUwoYwmH4GH3VKSy2EN3yxxlxiQaLsyG4Up003qEXoAaquiVanrj-0krWvzznXXKvoP9HWG2KwyHfQY_CM4vQxUFFjtsF75vH4HeaUHL9oE-qN7bxk3DJLdsxktPY3k2QO3Hkn9OTzx-TXV7Rw1DFdBXe8_SkhPVDtC6nff5qnYOI17Y5CaJO-yZgYpdDXdXcPy3AjZstsGmkRiLMZY_"><script type="text/plain">
 use gui;
 
 main() {
@@ -40,7 +40,7 @@ main() {
       <h2>Неправильный порядок добавления — перекрытие</h2>
       <p>Виджеты отрисовываются в порядке вызова <code>add_child()</code>. Первый добавленный — снизу, последний — сверху. Это тоже «молчаливая» ситуация: с точки зрения компилятора всё честно.</p>
 
-      <idyl-code-block data-ide="p1=mNd95ZVSzU7CQBB-lcmeICGlQPAA8eLNxLsHa0yxhW7SLkaWACEk_MRo4pWTR30BIDZWFHiF2VfwSZxdQGrixT1sJt_MN983k-mzOg_9Fqtc9NmNKwNWYZHLhcW9XshyTPpdSVC75UOjzauOcIROZ7LQdwTQI9Q658JrdqDDRXULUmTJwI98OAaH6VYhb0cOS6U73JMBpUu2nUIDnzcCSXChbBuxvcSZW_NDCPW_Kzexpf0ZEZziBya4wpV6xHdQY4xxqUZqDPj678yP061IlxSK9i-ot4cOFk_aUjYF1OR-CxQZaslOAb10Lw0cJngiJ2vc4BJnxsBhLa7nXV0HPPQyRj1bBcjnt04A52pCg8Q0jxpRhwTf1OQvKolpoqFSDF_DqWYsiDpUd2oCGdKm2CxhSBtZ4My03Wqm_bSCZieTJYsDR7DBZY4JN_LpTPCZ5DeYqHuz0hhwrR4ImtNMSQVwQ90T_NQqUKTrqt82I017IUJMVdr9Ek5390IF-9OhooJ1ZJXZ4Bs"><script type="text/plain">
+      <idyl-code-block data-ide="p1=mpHDvJVSzU7CQBB-lcmeICGlQOQA8eLNxLsHa0yxhW7SLkaWACEk_MRo4pWTR30BIDZWFHiF2VfwSZxdQGrixT1sJt_MN983k-mzOg_9Fqtc9NmNKwNWYZHLhcW9XshyTPpdSVC75UOjzauOcIROZ7LQdwTQI9Q658JrdqDDRXULUmTJwI98OAaH6VYhb0cOS6U73JMBpUu2nUIDnzcCSXDhyDZie4kzt-aHEOp_V25iS_szIjjFD0xwhSv1iO-gxhjjUo3UGPD135kfp1uRLikU7V9Qbw8dLJ60pWwKqMn9Figy1JKdAnrpXho4TPBETta4wSXOjIHDWlzPu7oOeOhljHq2CpDPb50AztWEBolpHjWiDgm-qclfVBLTREOlGL6GU81YEHWo7tQEMqRNsVnCkDaywJlpu9VM-2kFzU4mSxYHjmCDyxwTbuTTmeAzyW8wUfdmpTHgWj0QNKeZkgrghron-KlVoEjXVb9tRpr2QoSYqrT7JZzu7oUK9qdDRQWrbJXZ4Bs"><script type="text/plain">
 use gui;
 
 main() {
@@ -78,7 +78,7 @@ main() {
       <h2>Неверный тип в <code>sender</code></h2>
       <p>При использовании параметра <code>sender</code> тип должен точно соответствовать типу виджета, который вызывает событие (об этом был урок «Отправители»).</p>
 
-      <idyl-code-block data-ide="p1=k773XE1RwUrDQBD9lWFPKZQUET2kePEmePdgpKTJ1iwmG2k2VimB0otCPehNBD3oxWMLRko16S_M_pGzbY3d0-6bN2_emx2ynoh4ypzTIbv0VMgcFntC2iK4iViTKX6tCMpSDueZaLvSlaZsNWDoSqBDqH0iZJAMYCBkew3SzVYhjzkcgMuMVCSy2GXt_57DTKlEQlfJlaiBWy3AV_zAJ3zEZ3xwIOUy4H3AT6zwG7-wwBJwpid6rO-3RJqAU8ASixV27HV5tBYkcTuRHT8S_gU5uUpEAL1M-kok0qq5mzF1InPWkG3SryLgC07JwFSPsapj5LVzk9cLgo4fiiiwaGxjaxFpmAwsA-SuZPlZk0kv5rRTfMM5LnGub7HUE3KPlb4jaIYLnDuASz2i1w8WegS79BW9fhKbtndqKIhVUnUBR5vlEuFvz0TasfftPZb_Ag"><script type="text/plain">
+      <idyl-code-block data-ide="p1=kfhJBU1RwUrDQBD9lWFPKZQUEXpI8eJN8O7BSEmTrVlMNtJsrFICpReFetCbCHrQi8cWjJRq2l-Y_SNn0xq7p903b968NztifRHxlDmnI3bpqZA5LPaEtEVwE7EmU_xaEZSlHM4z0XGlK03ZasDIlUCHUPtEyCAZwlDIzgakm61CHnM4AJcZqUhkscs6_z2HmVKJhJ6SlaiBWy3AV_zAJ3zEZ3xwIOUy4APAT1zhN35hgSXgXE_1RN_viDQBZ4AlFhV27PV4tBEkcTuRXT8S_gU5uUpEAP1M-kok0qq52zF1InM2kG3SVxHwBWdkYKYnuKpj5LVzk9cLgq4fiiiwaGxjZxFpmAwtA-SuZPlZk0kv5rRTfMMFrnGhb7HUU3KPK31H0ByXuHAA13pMrx8s9Bj26Sv6gyQ2be_UUBCrpOoSjrbLJcLfnom0Z7ftNst_AQ"><script type="text/plain">
 use gui;
 
 main() {
@@ -106,7 +106,7 @@ main() {
       <h2>Присваивание числа свойству <code>text</code> у Label или Button</h2>
       <p>Свойство <code>text</code> у лейблов и кнопок — строковое (<code>string</code>). Число нужно преобразовывать через <code>to_string()</code>.</p>
 
-      <idyl-code-block data-ide="p1=8m3W9EWPsUoDQRCGX2WcSiFsUBKLO3yAQHoL1-IkG7OwOwnJHVGOg3QKNtoFC4vY2FocHMGYV5h9I2eTSLYYZr_5_51_SxxaZ2aY3JQ4yfIRJugzS8oOHh22MDcPuaBiZuC-sKkmTXF8egalJpAjVF1bGoznMLeU7qF0Kh8Zb-AKNMannC28xvTo6Wd3xoGL9UB3vYoLxdW5SAHabeAP_uIlv_E7v55oqjRhddtCyryRWLzihrfchCfehBeugX_Ds6BvXnOTAG_DQm4_XIcFdOQ3w-nYR9unGGpRbWS6ht4hnwj-o4roXF2qLlZ_"><script type="text/plain">
+      <idyl-code-block data-ide="p1=8CtorUWPsUoDQRCGX2WcSiFsiIQUd_gAQvoUWYuTbJKF3Ykkd0Q5DtIp2GgnFhba2KY4OEJiXmH2jZzVhGwxzH7z_zv_lji2ziwwGZZ4l-VTTNBnlpQdPThsYW7uc0HFwsCksKkmTXF8fgGlJpAjVA0sjWZLWFpK_6F0Kp8ab-AKNMannC28xvTk6We3xoGL9UD_ehUXiqt7mQK028Af_M1v_Mrv_HKmqdKE1U0LKfNGYvEnN7znJjzyLjxzDfwTngStecNNArwPK7ltuQ4r6MpvxvOZj7YvMdSi2sl0A9eHfCI4RhVRR_VUD6tf"><script type="text/plain">
 use gui;
 
 main() {
@@ -127,7 +127,7 @@ main() {
       <h2>Обращение к виджету до его создания</h2>
       <p>Переменная виджета должна быть объявлена до того, как вы пытаетесь её использовать в обработчике.</p>
 
-      <idyl-code-block data-ide="p1=CONQkU1QPU_DMBD9KydPqVSlYihDKhY2fgEDRlVIXGKR2KhxCKiKVLHwNUA3hAQDLIwtUlBVaPsXzv-IcymoN53fvXd-9wasJ1ORs-BgwE5Dk7CAZaFUvowvUtZkRpwbgopcwHEhO1y5LtIq16mgF1eO7DVgwBVQEcfflyrWJZRSdX5B6nyTiEzADnDmFqeyyDhb6R3hyChfq26UyuiEOGdaxtArVGSkXu0GaLUAX_AdH3GET_gQOAlgbW_sCHCONeACJ_bW3uMHfmFN0Ph3tau1Xb_sSyNS5XGGzzjGTxzbS1xw1lj7rP4NuTN2C2O0ch9tnBHGcTdKZBp7hDc2BnmiS88BFVesOmwyFWaCgsNXnOISp_YK5_ZuZdReEzTBGU4DwKUd0uubThlCm_Lu9XXmZG8kqIk1p-kM9taZEeEvPiJt-dt-m1U_"><script type="text/plain">
+      <idyl-code-block data-ide="p1=CqXuyE1QPU_DMBD9KydPqVQFMdAhFQsbv4ABoyokLrFIbNQ4BFRFqlj4GqAbQoIBFsYWKagqtP0L53_EuS2oN53fvXd-9_qsK1ORs-Cwz85Ck7CAZaFUvowvU9ZkRlwYgopcwEkh21y5LtIq16mgF1eO7DWgzxVQEcc_kCrWJZRStVcgdb5JRCZgFzhzi1NZZJwt9Y5wbJSvVSdKZXRKnHMtY-gWKjJSL3cDbG0BvuIHPuEQn_ExcBLA2t7aIeAMa8A5ju2dfcBP_MaaoNFqtau1Xb_sSSNS5XGGLzjCLxzZK5xz1lj7rP4NuTP2CmO0ch9tnBHGcSdKZBp7hDc2BnmiS88BFVesOmoyFWaCgsM3nOACJ_YaZ_Z-adTeEDTGKU4CwIUd0OuHThnADuXd7enMyd5JUBNrRtMp7K8zI8JffETa9lt-i1W_"><script type="text/plain">
 use gui;
 use console;
 
@@ -155,7 +155,7 @@ main() {
       <h2>Timer: забыли вызвать <code>start()</code></h2>
       <p>Таймер не запускается автоматически после создания. Нужно явно вызвать <code>start()</code>. Ещё одна «молчаливая» ошибка.</p>
 
-      <idyl-code-block data-ide="p1=yqrMKW1RzUrDQBB-lXFPKZRte7CHBh9A8Ch4MFJiszWLyUaSbauUQKWgghdPXgV9gRYMhmrtK0xewSdxNqa2gnuYHb5vvvkds74MRMI6x2N24WqfdVjoSsWldxWwOtPiUhM0SAScDaTtKEcZ2qrB2FFAj1B-JJUXjWAklf0Dkse1L0IBe-AwkyqQg9Bh9kZz4J6KAAJjK7T0uSlYqvARX4sp57yUbYSHMhQxaGMrYelzqbSIh25A4laz2fzDRaqrZe-cqGEkPegPVE_LaGuK_-o_FRP8LO7wHWdQXGOGi2KKS3zF2e8gafU3GlWhRLuxtmo2fN08AL7hDOfFPWXId9YjmNW4ntft-TLwrLJmbWtriR-NLAOkjmLpSZ0pNxR0AHzGHFeYF7e4pIwZlK3lOMcF5h3AFTWb4wdmxQTadLd-HIVG9kKCjKKWxC5gv7oEBayPQkEt3ua7LP0G"><script type="text/plain">
+      <idyl-code-block data-ide="p1=yOxycG1RzUrDQBB-lXFPKZRte-mhwQcQPAoejJTYbM1ispFk0yolUCmo4MWTV0FfoIUWQ7X2FWZfwSdxElNbwT3MDt833_yOWF8GImGdkxG7dLXPOix0peLSuw5YnWlxpQlKEwHnqbQd5aiCtmowchTQI5QfS-VFQxhKZf-A5HHti1DAPjisSBXINHSYvdUcumcigKCwFVr6vChYqvAJ52bCOS9lW-GRDEUMurCVsPS5VFrEAzcgcavZbP7hItXVsndB1CCSHvRT1dMy2pniv_rPZoyf5h7fcQrmBhe4NBNc4Rynv4Nk1d9oVIUS7cbaqtnwdfsI-IZTnJkHypDvbUYoVuN6Xrfny8Czypq1na0lfjS0CiBzFMtO60y5oaAD4AvmuMbc3OGKMi6gbC3HGS4x7wCuqdkcP3BhxtCmu_XjKCxkryRYUNSK2CUcVJeggM1RKKjF27zNsm8"><script type="text/plain">
 use gui;
 
 main() {
@@ -188,7 +188,7 @@ main() {
       <h2>Modal: попытка добавить через <code>add_child()</code></h2>
       <p>Модальные окна не являются виджетами в привычном смысле. Их не нужно добавлять в окно через <code>add_child()</code>.</p>
 
-      <idyl-code-block data-ide="p1=tsGZzU2PsUrEQBCGX2WcKoFjDwsVEnwAC2sLV47F3TMLuxu5JEQJgesUbLQTCwttbC0Cx-F5rzB5o5t4irfV7jf_N-zf4NQ6U2By3uC1KjNM0CsbhNW3DkdYmpuSUVUYuKpsKoMMwziKoZEB-DAVZzbovIbahnQL-SbKzHgDxyBxWOVs5SWm_85prpUDvyMorSeXmXU68nEKMB4DvdIHPdMTvdDj3jboRZHl9UQ5MyujeMce8A9oZcD2YoRBecM_pzda0JoW_R2t-gfqgL77e0aftKRFArTu5_z6oq6fwxEXns5yP2jvLHScWvF0CSe_FTjw14ZD--JQHGC7AQ"><script type="text/plain">
+      <idyl-code-block data-ide="p1=tIcnlE2PsU7DMBCGX-W4KZEqVyxFSsQDMDAzYFRZ2CWWbAe1iQKKInUDiQU2xMAACytDpKii9BUub9QLBVFP9nf_d_Jf48w6s8DkvMZrVWSYoFc2CKtvHY6wMDcFo3Jh4Kq0qQwyDOMohloG4MNUnNmg8woqG9Id5JsoMuMNHIPEYZWzpZeY_junuVYO_J6gtJ5eZtbpyMcpwHgM9Eof9ExP9EKPB7ugF4ssr6bKmXkRxXv2gH9AIwM2FyMMyhv-Ob1RRxvq-jta9w_UAn3394w-aUVdArTpl_z6orZfwhEXns1zP2jvLLScWvN0BSe_FTjw14ZDh2IiJthsAQ"><script type="text/plain">
 use gui;
 
 main() {
@@ -211,7 +211,7 @@ main() {
       <h2>Выход за границы массива виджетов</h2>
       <p>При работе с массивами виджетов легко выйти за пределы, если индекс больше <code>length - 1</code>. Компилятор такое пропустит, а вот при выполнении программа упадёт — это ошибка выполнения (runtime error).</p>
 
-      <idyl-code-block data-ide="p1=PxlGrW1RzU7CQBB-lcmeipICIsZQ9ODNJ_BACam20E3arWm3AUJI-Dmo8Q08eNAXUGMTQgReYfaNnK2AJLqX2ZnvZ3Z2hqzDAy9h9eaQ3TrSZ3UWOlyY3B0ErMik15dUShMPuim3bGELDRsFGNoC6FDVvOLCjXrQ48L6KdLNlL4XenAGNtNWAU9Dm21gJ46dQUMrL1IpI1GE6jlcS5Hk_prRiWIwuJDAyaFsUWhA1cozDodQ2bXXRyubvGX2CT0qW3-BQQ6QjsMBHP_H0GPmb8UnXOIK17jAN0pJI6N2ImMuugYv7Cn1iI7rtm98HrjGxmdLGG3nyOu1ff9ndY9zfNf-9B8ApRJQvsRPzHChJlADSjJQEzVTD5hRnOKHmtFt-vu3iR_1DN2MGrFRq8iEE3q0JnwhrzXO1R0u1SPZ4GrXbl4HXKsxZV9kNoZT2m4njkIteyVBRqwloQu43OyLCNvVEalinpg1NvoG"><script type="text/plain">
+      <idyl-code-block data-ide="p1=PV_49G1RzU7CQBB-lcmeipIiIsRQ9ODNJ_BACam2wCbt1rTbACEk_BzU-AYePOgLqLEJIRZeYfaNnK2AJLqX2ZnvZ3Z2RqzDfS9m9eaI3Tqyx-oscLgwuTv0WZFJbyCplMQedBNu2cIWGjYKMLIF0KGqecWFG_ahz4X1U6SbKXte4MEZ2Exb-TwJbLaBnShyhg2tvEikDEURKudwLUWc-2tGJ4zA4EICJ4cji0IDKlaecTiE8q69PlrZ5C1zQOjxkfUXGOYA6TgcwMl_DD1m_lZ8wgxXuMYlvlFKGhm2Yxlx0TV4YU-pR3Rct33T475rbHy2hPF2jrxe3fd_Vve4wHftT_8BUCoB5Rl-YopLNYUqUJKCmqq5esCU4gw_1Jxus9-_jXth39DNqBEbt4pMOIFHa8IX8lrjQt1hph7JBle7dos64FpNKPsiswmc0nY7URho2SsJUmJlhC7hcrMvImxXR6SyWTNrbPwN"><script type="text/plain">
 use gui;
 
 main() {
@@ -241,7 +241,7 @@ main() {
       <h2>Свойства, которых нет у виджета</h2>
       <p>У каждого виджета свой набор свойств. Например, <code>placeholder</code> нужен полю ввода, но не кнопке.</p>
 
-      <idyl-code-block data-ide="p1=fr_AS02Pv0rEQBDGX2WYSuHYw0LBBBs7n8DCtYhmzyxsJsfdhlNC4NBCwUY7sbDQxlKLQDjM3SvMvpETvUO3mv3-_OCrcGSdmWJ0UuE48RlGmCeWlE2vHA7Qm0svUjk1cFHaWJOm3t7ahkoTyBNVHVtKixnMLMW_olzKZyY3cAAae5SzZa4x_usclt4XBGd-05FLjV1ybrLCpWby0-Rn7njJK17wh7QBhkPgF37nJ34U7yGCcANrkiSbcA3_EJpqTVifDpCS3MgKfuVWYG245S7ccwO8DHcifQq_jYBXYS6_L-HMYV_GjyZF3tfepNBIqhN3AUfrORLYLJPQjtpTu1h_Aw"><script type="text/plain">
+      <idyl-code-block data-ide="p1=fPl-Ek2Pv0rEQBDGX2WYSuHYw-bABBs7n8DCtYhmzyxkJ8fdhlNC4NBCwUY7sbDQxlKLQDjM3SvMvpETvUO3mv3-_OCrcGxzM8PopMJJ4jOM0CWWlE2vchygN5depHJm4KK0sSZNvb2zC5UmkCeqOraUFnOYW4p_RbmUz4wzcAAae1RuS6cx_usclt4XBGd-25FLTfLk3GRFnprpT5OfueMVr3nJH9IGGA6BX_idn_hRvIcIwg1sSJJswjX8Q2iqNWF9OkBKnJEV_MqtwNpwy1245wZ4Fe5E-hR-GwGvw0J-X8JZwL6MH08L19fepNBIqhN3CUebORLYLpPQnhqpEdbf"><script type="text/plain">
 use gui;
 
 main() {
@@ -266,7 +266,7 @@ main() {
       <h2>ComboBox: запись в <code>selected_text</code></h2>
       <p>Классика раздела: захотелось выбрать пункт списка, записав его текст в <code>selected_text</code>. Но это свойство — только для чтения: ComboBox сам берёт его из выбранного пункта.</p>
 
-      <idyl-code-block data-ide="p1=QlYFyHVRy0rDQBT9lctdpVBSu9BFihtd-QUuHCmxmZqBZCImpZVSaN1UUKjupAtB3bi0YqCttv2FO3_kndhCQQyEOTlzzn2cdLGpIpmid9LFCz8L0cPYV9pVwVWEZcxkJ2OqlUo4b6ma0ELba6cEXaGBH2bdY6WDpA1tpWu_JCM3C2UsYR8E2lKRasUCC__GdZjEZ8lB0oGGBWtngV0_COoqk7EjkMamT-9mQAtzSzOBpX-FzzSlBb9_RKmMZCOTQd0uU0y0ra0BVCpAT_RGj_RAY7r3gNt90JJmZmCuLQI-lvRl7mjOH_TJcARmyGxuy5jRZi-7uJ2pEaoocIr2pa1M0jBpO5boCY290zJqP5YcL73wLCsuNCzWzIGW5oapCfebekArzmBK35SbPlR3-Lc0L5PY-l7ZkbPM7jKHo3XQLNhkzqKqu-fuYu8H"><script type="text/plain">
+      <idyl-code-block data-ide="p1=QBC7kXVRy0rDQBT9lctdpVBSu-kixY2u_AIXjpTYTM1AMhGT0koptG4qKFR30oWgblxqMdBW2_7CnT_yTmyhIAbCnJw55z5OethSkUzRO-nhhZ-F6GHsK-2q4CrCMmaymzHVTiWct1VdaKHttVOCntDAD7PusdJB0oGO0vVfkpGbhTKWsA8CbalItWOBhX_rOkzis-Qg6ULTgo2zwK4fBA2VydgRSBMzoHczpKW5pbnA0r_CZ5rRkt8_olRGspnJoGGXKSba1dYBKhWgJ3qjR3qgCd17wO2mtKK5GZpri4CPFX2ZO1rwB30yHIMZMZvbMma83csubmdqhioKnKJ9aSeTNEw6jiX6QmP_tIzajyXHSy88y5oLjYo1c6CVuWHqg_vNPKA1ZzCjb8rNAKp7_Ftal0lsfa_syFlmd1nA0SZoFmwzZ1HVrbk17P8A"><script type="text/plain">
 use gui;
 
 main() {
@@ -294,7 +294,7 @@ main() {
       <p>У окна есть событие <code>on_key_pressed</code>: «Escape закрывает программу», «пробел — пауза». Пишем обработчик,
       запускаем, щёлкаем в поле ввода, жмём Escape — ничего не происходит.</p>
 
-      <idyl-code-block data-ide="p1=nkbTf1VRwUoDMRD9lSGnLZTFInpo8diD6N2DK2XdTN3gblK6aWsphaoHBQXxCwT9AQWLpdj6C5M_crK1WnOavPcy701mJNoqw0LUj0eiE9tU1EUeKx0qOcxEVVi8sAz1CoSznmpEOtKeDiowijTwYTQ8UlqaAQyUbqxArkKbYo6wB5HwrTLVyyOxQRvdOsdhq9PFokDJur5REto9nVhldLDRtkAtsVstnQ5weGrirmz2UVvAvv3N4Y9qQ8BYyI1hzzs3iyTuYCT-qdYJkswUGFQaf8x4VY7LMdfDHSqNTaks6DjHH7Evw04WJ5iajMOVY9ITLWlOr0Bzd-0m7pKWbgL0Qe80dZfuvgqrOFDKFu4aaEFTYHrJ9BW9ukd3xdXD7z-VNgMlbcoG29tbG98XS9lKUpXJwIsqG0yRmkE5FU8jxidV4QW8QnqmGX3RzN2w9503Xrpbht44zKwO9OUmfPvkrBOo1Xj17a7J_bsXfjFl2YLpOez_LJMF672yqBbuhjti_A0"><script type="text/plain">
+      <idyl-code-block data-ide="p1=nABtJlVRwUoDMRD9lSGnLZTFInho8diD6N2DK2XdTN3gblK6aWsphaoHBQXxCwT9AQWLpdj2FyZ_5GRrteY0ee9l3pvMSLRVhoWon4xEJ7apqIs8VjpUcpiJqrB4aRnqFQjnPdWIdKQ9HVRgFGngw2h4rLQ0Axgo3ViDXIU2xRxhHyLhW2Wql0diiza6dYHDVqeLRYGSdX2jJLR7OrHK6GCrbYFaYrdaOh3i8MzEXdnso7aAffubwx_VhoCxkBvDvnduFkncwUj8U20SJJkpMKg0_pjxuhyXY26GO1Iam1JZ0HGOP2Jfhp0sTjA1GYcrx6RnWtKc3oDm7sZN3BUt3QTokz5o6q7cQxXWcaCULdwN0IKmwPSS6Wt6c0_umqvH338qbQZK2pQNdnd3tr4vlrKVpCqTgRdVtpgiNYNyKp5GjE-rwgt4hfRCM1rRzN2y9703Xro7ht45zKwOtHITvn1x1gnUarz6dtfk_t0rv5iybMH0HA5-lsmCzV5ZVAv3wj0x_gY"><script type="text/plain">
 use gui;
 
 main() {

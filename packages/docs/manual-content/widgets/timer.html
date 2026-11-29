@@ -61,7 +61,7 @@ main() {
       <h2>Свойства таймера</h2>
       <p>У таймера всего два свойства:</p>
       <ul>
-        <li><code>interval</code> — интервал срабатывания в <strong>миллисекундах</strong> (1 секунда = 1000 мс)</li>
+        <li><code>interval</code> — интервал срабатывания в <strong>миллисекундах</strong>, от 1 мс. По умолчанию он равен 1000 мс (1 секунда).</li>
         <li><code>on_tick</code> — событие «тик», о нём в следующей секции</li>
       </ul>
 
@@ -246,7 +246,7 @@ timer.start();
           <tr>
             <td><code>interval</code></td>
             <td>свойство (<code>int</code>)</td>
-            <td>интервал между срабатываниями в миллисекундах; можно менять в любой момент</td>
+            <td>интервал между срабатываниями в миллисекундах (от 1 мс), можно менять в любой момент</td>
           </tr>
           <tr>
             <td><code>on_tick</code></td>
@@ -318,22 +318,21 @@ main() {
 
       <p>Если таймер «не работает» — первым делом проверьте, есть ли в программе вызов <code>timer.start()</code>.</p>
 
-      <h3>Ошибка компиляции: строка вместо числа</h3>
-      <p><code>interval</code> ждёт число миллисекунд (<code>int</code>). Если написать <code>"1000"</code> в кавычках, получится строка — и компилятор откажется:</p>
+      <h3>Нулевой или отрицательный интервал</h3>
+      <p>Между двумя тиками должна пройти хотя бы одна миллисекунда. Попробуйте задать таймеру нулевой интервал.</p>
 
       <idyl-code-block><script type="text/plain">
 use gui;
 
 main() {
     gui.Timer timer;
-    timer.interval = "1000";  // ОШИБКА: interval ждёт число, а не строку
-    timer.start();
+    timer.interval = 0;
 }
 </script></idyl-code-block>
 
-      <idyl-error-block>main.idyl:5:22: compile error: cannot assign 'string' value to 'int' variable</idyl-error-block>
+      <idyl-error-block>main.idyl:5: runtime error: Timer.interval must be greater than 0 ms, got 0</idyl-error-block>
 
-      <p>Исправление: уберите кавычки — <code>timer.interval = 1000;</code>.</p>
+      <p>Ошибка выполнения возникает прямо при присваивании. То же произойдёт с отрицательным значением, в том числе если оно получилось при вычислении. Для тика раз в секунду задайте <code>timer.interval = 1000;</code>. Если хотите поставить таймер на паузу, вызовите <code>timer.stop();</code>.</p>
     </div>
 
     <!-- Lesson navigation -->

@@ -17,6 +17,15 @@ const stagedExtensionDir = path.join(stagingDir, 'extension');
 
 try {
   stageExtension();
+  // Временная копия запускается с теми же зависимостями, которые попадут в VSIX.
+  const cli = path.join(stagedExtensionDir, 'server', 'dist', 'src', 'cli.js');
+  const version = childProcess.execFileSync(process.execPath, ['--no-global-search-paths', cli, '--version'], {
+    cwd: stagedExtensionDir,
+    encoding: 'utf8',
+  }).trim();
+  if (version !== manifest.version) {
+    throw new Error(`Packaged CLI reports version ${version}, expected ${manifest.version}`);
+  }
   writePackageFiles();
   fs.rmSync(artifactPath, { force: true });
   childProcess.execFileSync('zip', ['-qr', artifactPath, '[Content_Types].xml', 'extension.vsixmanifest', 'extension'], {

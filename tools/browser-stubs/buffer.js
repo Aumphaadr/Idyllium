@@ -1,26 +1,39 @@
 'use strict';
-// Браузерный стаб node:buffer поверх Uint8Array (перенос из прежнего
-// бандлера): подмножество, которого хватает ядру и fontkit — from/alloc,
-// utf-8 toString и BE-доступ к float-полям таблиц шрифтов.
+// Подмножество node:buffer для браузера. Модуль audio читает сигнатуры
+// и little-endian поля WAV, а fontkit — big-endian поля таблиц шрифтов.
 
 function enhanceBuffer(bytes) {
-  bytes.toString = function toString(encoding) {
-    if (!encoding || String(encoding).toLowerCase() === 'utf8' || String(encoding).toLowerCase() === 'utf-8') {
-      return new TextDecoder('utf-8').decode(bytes);
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  bytes.toString = function toString(encoding = 'utf8', start = 0, end = bytes.length) {
+    const range = bytes.subarray(Math.max(0, start), Math.max(0, end));
+    const name = String(encoding || 'utf8').toLowerCase();
+    if (name === 'utf8' || name === 'utf-8') {
+      return new TextDecoder('utf-8').decode(range);
+    }
+    if (name === 'ascii') {
+      let text = '';
+      for (const byte of range) text += String.fromCharCode(byte & 0x7f);
+      return text;
     }
     throw new Error('Unsupported browser buffer encoding: ' + encoding);
   };
+  bytes.readUInt16LE = function readUInt16LE(offset) {
+    return view.getUint16(offset, true);
+  };
+  bytes.readUInt32LE = function readUInt32LE(offset) {
+    return view.getUint32(offset, true);
+  };
   bytes.writeFloatBE = function writeFloatBE(value, offset) {
-    new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).setFloat32(offset, value, false);
+    view.setFloat32(offset, value, false);
   };
   bytes.writeDoubleBE = function writeDoubleBE(value, offset) {
-    new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).setFloat64(offset, value, false);
+    view.setFloat64(offset, value, false);
   };
   bytes.readFloatBE = function readFloatBE(offset) {
-    return new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getFloat32(offset, false);
+    return view.getFloat32(offset, false);
   };
   bytes.readDoubleBE = function readDoubleBE(offset) {
-    return new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getFloat64(offset, false);
+    return view.getFloat64(offset, false);
   };
   return bytes;
 }

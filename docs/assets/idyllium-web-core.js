@@ -2089,7 +2089,7 @@ var Idyllium = (() => {
             functionSpec("get_input_value", [], types_1.STRING)
           ]),
           typeSpec("Timer", [
-            propertySpec("interval", types_1.INT),
+            propertySpec("interval", types_1.INT, false, "Время между срабатываниями в миллисекундах, по умолчанию 1000. Минимум 1 мс. При присваивании нуля или отрицательного значения возникает ошибка выполнения."),
             propertySpec("running", types_1.BOOL, true, "Идёт ли отсчёт прямо сейчас. Меняется методами start(), stop() и restart()."),
             callbackPropertySpec("on_tick", [
               callbackSpec([]),
@@ -4516,6 +4516,7 @@ var Idyllium = (() => {
         tokens;
         diagnostics = new diagnostics_1.DiagnosticBag();
         current = 0;
+        expressionContext = "value";
         // Позиция последней подсказки про кавычку в строке — защита от повтора.
         quoteHintAt = -1;
         // Пределы глубины: парсер, семантика и кодоген обходят дерево рекурсивно,
@@ -5157,8 +5158,7 @@ var Idyllium = (() => {
         }
         parseIfStatement(ifToken = this.consume(tokens_1.TokenKind.KwIf, "expected 'if'")) {
           this.consume(tokens_1.TokenKind.LeftParen, "expected '(' after if");
-          const condition = this.parseExpression();
-          this.hintAssignmentInCondition();
+          const condition = this.parseCondition();
           this.consume(tokens_1.TokenKind.RightParen, "expected ')' after if condition");
           const thenBranch = this.parseStatement();
           const elseBranch = this.match(tokens_1.TokenKind.KwElse) ? this.parseStatement() : null;
@@ -5224,8 +5224,7 @@ var Idyllium = (() => {
         parseWhileStatement() {
           const whileToken = this.consume(tokens_1.TokenKind.KwWhile, "expected 'while'");
           this.consume(tokens_1.TokenKind.LeftParen, "expected '(' after while");
-          const condition = this.parseExpression();
-          this.hintAssignmentInCondition();
+          const condition = this.parseCondition();
           this.consume(tokens_1.TokenKind.RightParen, "expected ')' after while condition");
           const body = this.parseStatement();
           return {
@@ -5240,8 +5239,7 @@ var Idyllium = (() => {
           const body = this.parseStatement();
           this.consume(tokens_1.TokenKind.KwWhile, "expected 'while' after do body");
           this.consume(tokens_1.TokenKind.LeftParen, "expected '(' after while");
-          const condition = this.parseExpression();
-          this.hintAssignmentInCondition();
+          const condition = this.parseCondition();
           this.consume(tokens_1.TokenKind.RightParen, "expected ')' after do-while condition");
           const semicolon = this.consume(tokens_1.TokenKind.Semicolon, "expected ';' after do-while");
           return {
@@ -5264,9 +5262,8 @@ var Idyllium = (() => {
           const initializer = this.parseForInitializer();
           let condition = null;
           if (!this.check(tokens_1.TokenKind.Semicolon)) {
-            condition = this.parseExpression();
+            condition = this.parseCondition();
           }
-          this.hintAssignmentInCondition();
           this.consume(tokens_1.TokenKind.Semicolon, "expected ';' after for condition");
           let increment = null;
           if (!this.check(tokens_1.TokenKind.RightParen)) {
@@ -5370,6 +5367,18 @@ var Idyllium = (() => {
             range: { start: token.range.start, end: semicolon.range.end }
           };
         }
+        withExpressionContext(context, parse) {
+          const previous = this.expressionContext;
+          this.expressionContext = context;
+          try {
+            return parse();
+          } finally {
+            this.expressionContext = previous;
+          }
+        }
+        parseCondition() {
+          return this.withExpressionContext("condition", () => this.parseExpression());
+        }
         parseExpression() {
           if (this.nestingDepth >= _Parser.MAX_NESTING_DEPTH) {
             const range = this.peek().range;
@@ -5417,8 +5426,11 @@ var Idyllium = (() => {
         }
         parseEquality() {
           let expression = this.parseComparison();
-          while (this.match(tokens_1.TokenKind.EqualEqual, tokens_1.TokenKind.BangEqual)) {
+          while (this.match(tokens_1.TokenKind.EqualEqual, tokens_1.TokenKind.BangEqual) || this.expressionContext === "condition" && this.match(tokens_1.TokenKind.Equal)) {
             const operator = this.previous();
+            if (operator.kind === tokens_1.TokenKind.Equal) {
+              this.error(operator.range, "assignment '=' is not allowed in a condition — did you mean '==' ?");
+            }
             const right = this.parseComparison();
             expression = this.binary(expression, operator, right);
           }
@@ -5549,7 +5561,7 @@ var Idyllium = (() => {
                 range: returnType.range
               };
             }
-            return this.finishFunctionExpression(returnType);
+            return this.withExpressionContext("value", () => this.finishFunctionExpression(returnType));
           }
           if (this.match(tokens_1.TokenKind.IntLiteral)) {
             return this.literal(this.previous(), "int");
@@ -5696,6 +5708,8 @@ var Idyllium = (() => {
               return "*";
             case tokens_1.TokenKind.Slash:
               return "/";
+            case tokens_1.TokenKind.Equal:
+            // восстановление после опечатки в условии
             case tokens_1.TokenKind.EqualEqual:
               return "==";
             case tokens_1.TokenKind.BangEqual:
@@ -5985,13 +5999,6 @@ var Idyllium = (() => {
             const before = this.tokens[this.current - 3];
             const name = before !== void 0 && before.kind === tokens_1.TokenKind.Identifier ? before.lexeme : "x";
             this.error(prev.range, `'--' is not an Idyllium operator — write '${name} = ${name} - 1'`);
-          }
-        }
-        // '=' вместо '==' в условии — бытовая ошибка; подсказка первой строкой,
-        // каскад честно остаётся (решение владельца).
-        hintAssignmentInCondition() {
-          if (this.check(tokens_1.TokenKind.Equal)) {
-            this.error(this.peek().range, "assignment '=' is not allowed in a condition — did you mean '==' ?");
           }
         }
         adjacentTokens(a, b) {
@@ -6576,7 +6583,8 @@ var Idyllium = (() => {
         "Slider",
         "SpinBox",
         "ComboBox",
-        "ImageBox"
+        "ImageBox",
+        "Icon"
       ]);
       var PRINTABLE_LIBRARY_OBJECTS = /* @__PURE__ */ new Set([
         "colors.Color",
@@ -10361,23 +10369,37 @@ var Idyllium = (() => {
     "tools/browser-stubs/buffer.js"(exports2, module2) {
       "use strict";
       function enhanceBuffer(bytes) {
-        bytes.toString = function toString(encoding) {
-          if (!encoding || String(encoding).toLowerCase() === "utf8" || String(encoding).toLowerCase() === "utf-8") {
-            return new TextDecoder("utf-8").decode(bytes);
+        const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+        bytes.toString = function toString(encoding = "utf8", start = 0, end = bytes.length) {
+          const range = bytes.subarray(Math.max(0, start), Math.max(0, end));
+          const name = String(encoding || "utf8").toLowerCase();
+          if (name === "utf8" || name === "utf-8") {
+            return new TextDecoder("utf-8").decode(range);
+          }
+          if (name === "ascii") {
+            let text = "";
+            for (const byte of range) text += String.fromCharCode(byte & 127);
+            return text;
           }
           throw new Error("Unsupported browser buffer encoding: " + encoding);
         };
+        bytes.readUInt16LE = function readUInt16LE(offset) {
+          return view.getUint16(offset, true);
+        };
+        bytes.readUInt32LE = function readUInt32LE(offset) {
+          return view.getUint32(offset, true);
+        };
         bytes.writeFloatBE = function writeFloatBE(value, offset) {
-          new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).setFloat32(offset, value, false);
+          view.setFloat32(offset, value, false);
         };
         bytes.writeDoubleBE = function writeDoubleBE(value, offset) {
-          new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).setFloat64(offset, value, false);
+          view.setFloat64(offset, value, false);
         };
         bytes.readFloatBE = function readFloatBE(offset) {
-          return new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getFloat32(offset, false);
+          return view.getFloat32(offset, false);
         };
         bytes.readDoubleBE = function readDoubleBE(offset) {
-          return new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getFloat64(offset, false);
+          return view.getFloat64(offset, false);
         };
         return bytes;
       }
@@ -36263,7 +36285,7 @@ ${outerPadding}${close}`;
       exports2.ICON_NAMES = exports2.ICON_VIEWBOX = void 0;
       exports2.isIconName = isIconName;
       exports2.ICON_VIEWBOX = "0 0 24 24";
-      exports2.ICON_NAMES = ["activity", "align-center", "align-justify", "align-left", "align-right", "anchor", "archive", "arrow-down", "arrow-down-to-line", "arrow-left", "arrow-left-right", "arrow-right", "arrow-up", "arrow-up-down", "ban", "bell", "bell-off", "blend", "book", "book-open", "books", "braces", "brush", "bulb", "button", "calendar", "canvas", "chart-bar", "chart-line", "chart-pie", "check", "chef-hat", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "circle-alert", "circle-check", "circle-dot", "circle-info", "circle-minus", "circle-plus", "circle-question", "circle-x", "clapperboard", "clipboard", "clipboard-image", "clipboard-list", "clipboard-paste", "clock", "copy", "crosshair", "crown", "database", "dice", "dots", "dots-vertical", "download", "eraser", "expand", "external-link", "eye", "eye-off", "fast-forward", "fast-forward-fill", "fieldset", "file", "file-archive", "file-code", "file-database", "file-font", "file-image", "file-info", "file-json", "file-music", "file-plus", "file-spreadsheet", "file-text", "file-x", "files", "film", "flask-conical", "folder", "folder-down", "folder-open", "folder-plus", "font-size", "funnel", "funnel-x", "gear-6", "gear-8", "gem", "gift", "globe", "grip-vertical", "heart", "heart-fill", "heart-half", "history", "hourglass", "house", "image", "inbox", "input", "input-decimal", "input-number", "key", "layers", "letter-case", "life-buoy", "lightning", "link", "list-ordered", "list-ordered-lightning", "list-ordered-x", "loader", "lock", "lock-key", "lock-open", "log-in", "log-out", "magnet", "media", "megaphone", "menu", "message", "message-circle", "message-circle-question", "message-dots", "message-reply", "minus", "monitor", "moon", "move", "music", "package", "palette", "panel-left", "panel-right", "party-popper", "pause", "pause-fill", "pencil", "pencil-line", "pin", "pipette", "play", "play-fill", "plug", "plus", "pointer", "power", "progress", "puzzle", "qr-code", "radio", "radio-off", "radio-tower", "record", "record-fill", "redo", "refresh", "repeat", "rewind", "rewind-fill", "robot", "rocket", "rotate-ccw", "rotate-cw", "save", "scan", "scissors", "search", "select", "send", "server", "share", "shield-star", "shopping-bag", "shuffle", "sitemap", "skip-back", "skip-back-fill", "skip-forward", "skip-forward-fill", "slashes", "slashes-off", "sleep", "slider", "space", "sparkle", "sparkle-fill", "square-check", "square-pen", "star", "star-fill", "star-half", "star-repeat", "sticky-note", "stop", "stop-fill", "stopwatch", "sun", "sword", "table", "tabs", "target", "text", "text-cursor-sparkle", "text-search", "text-search-replace", "textarea", "toggle-off", "toggle-on", "trash", "triangle-alert", "turtle", "tv", "undo", "upload", "user", "user-plus", "user-x", "users", "video-camera", "volume", "volume-x", "wand-sparkles", "widgets", "window", "window-play", "window-pointer", "window-terminal", "x", "zoom-in", "zoom-out"];
+      exports2.ICON_NAMES = ["accessibility", "activity", "align-center", "align-justify", "align-left", "align-right", "anchor", "aperture", "archive", "area-grid", "arrow-down", "arrow-down-left", "arrow-down-right", "arrow-down-to-line", "arrow-left", "arrow-left-right", "arrow-right", "arrow-up", "arrow-up-down", "arrow-up-left", "arrow-up-right", "at-sign", "award", "axes", "badge-check", "badge-check-fill", "ban", "banknote", "battery", "battery-charging", "battery-full", "battery-low", "battery-medium", "bell", "bell-dot", "bell-fill", "bell-off", "bell-ring", "blend", "bluetooth", "bold", "book", "book-open", "bookmark", "bookmark-check", "bookmark-fill", "bookmark-minus", "bookmark-off", "bookmark-plus", "bookmark-x", "books", "braces", "briefcase", "brush", "bug", "building", "bulb", "bulb-off", "bus", "button", "calculator", "calendar", "calendar-check", "calendar-minus", "calendar-off", "calendar-plus", "calendar-x", "camera", "camera-off", "canvas", "car", "caret-down", "caret-up", "cast", "chart-bar", "chart-line", "chart-pie", "check", "check-check", "chef-hat", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "chevrons-down", "chevrons-left", "chevrons-right", "chevrons-up", "circle", "circle-alert", "circle-alert-fill", "circle-arrow-down", "circle-arrow-left", "circle-arrow-right", "circle-arrow-up", "circle-check", "circle-check-fill", "circle-dashed", "circle-dot", "circle-half", "circle-info", "circle-info-fill", "circle-minus", "circle-minus-fill", "circle-pause", "circle-pause-fill", "circle-play", "circle-play-fill", "circle-plus", "circle-plus-fill", "circle-quarter", "circle-question", "circle-question-fill", "circle-stop", "circle-stop-fill", "circle-three-quarters", "circle-user", "circle-x", "circle-x-fill", "clapperboard", "clipboard", "clipboard-image", "clipboard-list", "clipboard-paste", "clock", "cloud", "cloud-check", "cloud-download", "cloud-drizzle", "cloud-fog", "cloud-hail", "cloud-lightning", "cloud-moon", "cloud-off", "cloud-rain", "cloud-snow", "cloud-sun", "cloud-upload", "code", "coffee", "columns", "command", "compass", "contact", "conveyor", "copy", "corner-down-left", "corner-down-right", "cpu", "credit-card", "crop", "crosshair", "crown", "cube", "cube-fill", "cube-grid", "database", "dice", "dice-1", "dice-2", "dice-3", "dice-4", "dice-5", "dice-6", "divide", "dollar-sign", "door", "door-open", "dots", "dots-vertical", "download", "droplet", "eraser", "euro-sign", "expand", "external-link", "eye", "eye-fill", "eye-off", "fast-forward", "fast-forward-fill", "fieldset", "file", "file-archive", "file-check", "file-code", "file-database", "file-font", "file-image", "file-info", "file-json", "file-minus", "file-music", "file-plus", "file-search", "file-spreadsheet", "file-text", "file-video", "file-x", "files", "film", "fingerprint", "flag", "flag-fill", "flag-off", "flame", "flask-conical", "flip-horizontal", "flip-vertical", "folder", "folder-check", "folder-down", "folder-minus", "folder-open", "folder-plus", "folder-search", "folder-x", "font-size", "forward", "fraction-bar", "frown", "funnel", "funnel-off", "funnel-x", "gear-6", "gear-8", "gem", "gift", "git-branch", "git-merge", "globe", "graduation-cap", "grid", "grip-horizontal", "grip-vertical", "hammer", "hand", "hard-drive", "hash", "headphones", "headphones-off", "headset", "heart", "heart-fill", "heart-half", "heart-off", "hexagon", "history", "hourglass", "hourglass-bottom", "hourglass-half", "hourglass-top", "house", "image", "image-off", "inbox", "input", "input-decimal", "input-number", "italic", "key", "key-off", "keyboard", "keyboard-off", "landmark", "languages", "laptop", "laugh", "layers", "layout", "leaf", "letter-case", "life-buoy", "lightning", "lightning-off", "link", "link-off", "list", "list-checks", "list-ordered", "list-ordered-lightning", "list-ordered-x", "loader", "lock", "lock-fill", "lock-key", "lock-open", "lock-open-fill", "locomotive", "log-in", "log-out", "magnet", "mail", "mail-check", "mail-dot", "mail-open", "mail-plus", "mail-x", "map", "map-pin", "map-pin-check", "map-pin-fill", "map-pin-minus", "map-pin-off", "map-pin-plus", "map-pin-x", "media", "megaphone", "meh", "menu", "merge", "message", "message-circle", "message-circle-dot", "message-circle-off", "message-circle-question", "message-dot", "message-dots", "message-dots-fill", "message-off", "message-reply", "messages", "mic", "mic-off", "minus", "monitor", "monitor-off", "moon", "mouse", "mouse-left", "mouse-middle", "mouse-right", "move", "music", "navigation", "navigation-off", "newspaper", "number-line", "octagon-alert", "package", "package-open", "palette", "panel-left", "panel-left-close", "panel-left-open", "panel-right", "panel-right-close", "panel-right-open", "paperclip", "party-popper", "pause", "pause-fill", "paw-print", "pen-tool", "pencil", "pencil-line", "pencil-off", "pentagon", "percent", "phone", "phone-call", "phone-incoming", "phone-missed", "phone-off", "phone-outgoing", "piggy-bank", "pin", "pin-fill", "pipette", "plane", "play", "play-fill", "plug", "plus", "pointer", "pound-sign", "power", "printer", "progress", "progress-0", "progress-100", "progress-25", "progress-50", "progress-75", "puzzle", "qr-code", "quote", "radio", "radio-off", "radio-tower", "receipt", "record", "record-fill", "redo", "refresh", "repeat", "reply", "rewind", "rewind-fill", "robot", "robot-off", "rocket", "rotate-ccw", "rotate-cw", "rows", "rss", "ruble-sign", "ruler", "rupee-sign", "sailboat", "save", "scale", "scan", "scissors", "search", "search-off", "select", "send", "server", "server-off", "share", "shield", "shield-alert", "shield-alert-fill", "shield-check", "shield-check-fill", "shield-off", "shield-star", "shield-x", "shield-x-fill", "ship", "shopping-bag", "shopping-cart", "shuffle", "signal", "signal-high", "signal-low", "signal-medium", "sitemap", "skip-back", "skip-back-fill", "skip-forward", "skip-forward-fill", "slashes", "slashes-off", "sleep", "slider", "sliders", "smartphone", "smartphone-off", "smile", "snowflake", "space", "sparkle", "sparkle-fill", "speaker", "square", "square-check", "square-check-fill", "square-function", "square-minus", "square-minus-fill", "square-number", "square-pen", "square-plus", "square-plus-fill", "square-x", "square-x-fill", "star", "star-fill", "star-half", "star-off", "star-repeat", "sticky-note", "stop", "stop-fill", "stopwatch", "stopwatch-off", "store", "strikethrough", "submarine", "sun", "sun-dim", "sun-medium", "sunrise", "sunset", "sword", "table", "tablet", "tabs", "tag", "target", "text", "text-cursor-sparkle", "text-search", "text-search-replace", "textarea", "thermometer", "thumbs-down", "thumbs-down-fill", "thumbs-up", "thumbs-up-fill", "ticket", "toggle-off", "toggle-on", "toggle-on-fill", "trash", "tree", "tree-pine", "trending-down", "trending-up", "triangle", "triangle-alert", "truck", "turtle", "tv", "umbrella", "underline", "undo", "unit-circle", "upload", "user", "user-check", "user-cog", "user-minus", "user-off", "user-plus", "user-x", "users", "video", "video-camera", "video-off", "volume", "volume-low", "volume-x", "wallet", "wand-sparkles", "watch", "widgets", "wifi", "wifi-low", "wifi-medium", "wifi-off", "wind", "window", "window-play", "window-pointer", "window-terminal", "wrench", "x", "yen-sign", "zoom-in", "zoom-out"];
       function isIconName(value) {
         return typeof value === "string" && exports2.ICON_NAMES.includes(value);
       }
@@ -37198,7 +37220,13 @@ ${outerPadding}${close}`;
           state.canvases.push(obj);
         }
         if (typeName === "Timer") {
-          obj.interval = 1e3;
+          (0, runtime_state_12.defineValidatedRuntimeProperty)(obj, "interval", 1e3, (value, file, line) => {
+            const interval = (0, runtime_shared_12.intArgument)(value, "Timer.interval", file, line);
+            if (interval <= 0) {
+              throw new runtime_errors_12.IdylliumRuntimeError(file, line, `Timer.interval must be greater than 0 ms, got ${interval}`);
+            }
+            return interval;
+          });
           obj.running = false;
           obj.__running = false;
           obj.__elapsedMs = 0;
@@ -56960,7 +56988,7 @@ ${outerPadding}${close}`;
       var network_service_1 = require_network_service();
       var font_metrics_service_1 = require_font_metrics_service();
       var hash_1 = require_hash();
-      exports.IDYLLIUM_VERSION = "1.6.5";
+      exports.IDYLLIUM_VERSION = "1.6.6";
       function defaultRuntimePlatform() {
         const nodeProcess2 = typeof process === "object" ? process : null;
         return nodeProcess2?.versions?.node ? "cli" : "web";
@@ -59403,7 +59431,7 @@ ${outerPadding}${close}`;
         const callback = timer.on_tick;
         if (typeof callback !== "function")
           return false;
-        const interval = typeof timer.interval === "number" && Number.isFinite(timer.interval) ? Math.max(1, Math.trunc(timer.interval)) : 1e3;
+        const interval = timer.interval;
         const elapsed = (typeof timer.__elapsedMs === "number" ? timer.__elapsedMs : 0) + Math.max(0, deltaTime * 1e3);
         timer.__elapsedMs = elapsed;
         let changed = false;

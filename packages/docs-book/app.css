@@ -122,10 +122,9 @@
   line-height: 1.55;
 }
 
-/* Перекрёстная ссылка учебник ↔ задачник в шапке страницы. */
+/* Перекрёстная ссылка учебник ↔ задачник. */
 .lesson-cross-link {
   display: inline-block;
-  margin-top: 18px;
   padding: 9px 16px;
   border: 1px solid var(--color-accent);
   border-radius: 8px;
@@ -134,6 +133,10 @@
   font-weight: 800;
   text-decoration: none;
   transition: background 0.16s ease, color 0.16s ease;
+}
+
+.lesson-hero .lesson-cross-link {
+  margin-top: 18px;
 }
 
 .lesson-cross-link:hover {
@@ -159,12 +162,20 @@
 
 .lesson-footer {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
   margin-top: 34px;
 }
 
+.lesson-footer .lesson-cross-link {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
 .lesson-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   min-height: 78px;
   padding: 14px 16px;
   border: 1px solid var(--color-border);
@@ -174,12 +185,18 @@
   text-decoration: none;
 }
 
+.lesson-step .icon {
+  flex: none;
+}
+
 .lesson-step:hover {
   border-color: var(--color-accent);
   color: var(--color-text);
 }
 
 .lesson-step.next {
+  grid-column: 2;
+  flex-direction: row-reverse;
   text-align: right;
 }
 
@@ -197,6 +214,8 @@
   }
 
   .lesson-step.next {
+    grid-column: auto;
+    justify-content: space-between;
     text-align: left;
   }
 }

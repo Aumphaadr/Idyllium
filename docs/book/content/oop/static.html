@@ -2,7 +2,7 @@
   <h2>Проблема: метод, которому не нужен объект</h2>
   <p>До сих пор все методы, которые мы писали, вызывались у конкретного объекта. Но что, если метод не использует никакие свойства объекта? Например, метод <code>meow()</code> у кота — он просто выводит «Мяу», не обращаясь к <code>this.name</code> или другим свойствам.</p>
 
-  <idyl-code-block data-ide="p1=ugefaEVQzUrDQBB-lWFOLYSUHvSQHD35DEYkpBtcSHal2VqlBGp6EFTwBbyIL9BKU0M19RVm38jZtMU57Xzz_SzfDFOZiQKDixnexOYaA8xjqXw5us_QQyPuDEOTQkCiVaEzEUYqUkkWFwWcxQZmkQKeWy1HkE5UYqRWkAs97fWPNzcHsT8dSyMy1YuQ3uyrXUTYD_esMlKls3bp_1oXUehcXCWxORCPq79PCRkaDIBau6ANtbQD-0A7-qI1LemTlrayL8DAyj5RTVtbedCdNlQD1cz9psbdW7Zw0N6nprb7D5aXHqo4F1wCvdvK-VFjHzvllhqn-OGlYoe1fQ6Afu2cYYfNYcgNpmOdO_GHE9GKQxrawjnXm8lJzgR5fAY49E_9Eyz_AA"><script type="text/plain">
+  <idyl-code-block data-ide="p1=uEEhMUVQzUrDQBB-lWFOLYSUXnpIjp58BiMS0g0uJLvSbK1SAjU9CCr4Al7EF2ilqaGa-gqzb-Rs0-Kcdr75fpZvjqnMRIHBxRxvYnONAeaxVL4c32fooRF3hqFpISDRqtCZCCMVqSSLiwLOYgPzSAHPrZZjSKcqMVIryIWe9fqnm5uj2J9NpBGZ6kVIb_bVLiPshx2rjFTprF36v9ZFFDoXV0lsjsTT6ncpIUODAVBrl7SllvZgH2hPX7ShFX3Sylb2BRhY2yeqaWcrDw6nLdVANXO_qXH3li0c1PnU1B7-g-WlhyrOBZdA77ZyftTYx4NyR41T_PBSscPGPgdAv3bBsMMWMOQG04nOnfjDiWjNIQ3t4JzrzeQ0Z4I8PQMc-iN_hOUf"><script type="text/plain">
 use console;
 
 class Cat {
@@ -27,7 +27,7 @@ main() {
   <p><strong>Статический метод</strong> — это метод, который принадлежит не конкретному объекту, а самому классу. Для его вызова не нужно создавать объект — достаточно обратиться к классу.</p>
   <p>Синтаксис: ключевое слово <code>static</code> перед объявлением метода.</p>
 
-  <idyl-code-block data-ide="p1=xcVVw0VQzUoDMRB-lXFOLZQtCnrYPXryGYyHsM1iIJtIN2uVZaFuD4IefAEv4gtYcGUpVl9h8kZOrMWBhJmP72eSBgttVIXpeYNX0l9iiqXUNtGzW4MT9OrGM1RXCnJnK2dUJqywuZFVBafSQyMscFVeep3DtdMzKGqbe-0slMotRuM9JdafR7KYa6-MHQmk5_AUVgLH2Y7VCtvGhLjEv5aTkp1bxtN0CrSlnq-wog_qaQv0RevwwO0mdAe_FtheTNDKUvH69BI6euMzhHvqwx1taIj6Tx46lr6HxxToOywZjtgSjvjtxdyVUfwaRbTmyIE2cMYfY3RdMkHv2xQPk5PkGNsf"><script type="text/plain">
+  <idyl-code-block data-ide="p1=x4PrmkVQzUoDMRB-lXFOLZQteuhh9-jJZ3A9hG0WA9lEmqxVloW6PQh68AW8iC9gwZWyWH2FyRs5sRYHEmY-vp9JGiyVlg7T8wavhL_EFCuhTKLmtxon6OWNZ6h2EgprnNUyy01uCi2cg1PhockNcDkvvCrg2qo5lLUpvLIGKmmXo_GBEuvPI1kulJfajHKk5_AU1jmOsz2rzU0bE-IS_1pOSvZuGU_TKdCOer7Cmj6opx3QF23CA7dD6I5-LbC9mKARleT16SV09MZnG-6pD3c00DbqP3noWPoeHlOg77BiOGIrOOG3lwtbRfFrFNGGI7c0wBl_jFZ1xQR1aFM8TmbJDNsf"><script type="text/plain">
 use console;
 
 class Cat {
@@ -80,7 +80,7 @@ class Cat {
   <h2>Практическое применение: вспомогательные функции</h2>
   <p>Статические методы идеально подходят для функций, которые логически относятся к классу, но не требуют объекта. Например, математические утилиты, конвертеры, фабричные методы.</p>
 
-  <idyl-code-block data-ide="p1=Z0uXHoWSy0rDQBSGX-Uwq0RC8EJdpATXLly6MiLTdIoDk4lmJhophVoXXbhy6058gVZaCMXLK5x5IyfpDYTUs5mZw_9_w_k5fdLjgikSXPTJDdXXJCAJ5dLn3QdBPKJZoW0rVwziVKpUsHYkIxkLqhScWf255kJBP5JgS2mqeQxcaujlMtY8laBuc5oxp-oV7lpYVcZ0nkkoYA-K9rI9qNhNoDjv_IfZgeqkqdiyuLpid0w245K06xQeHLoQhrC_ZdbYKiBn46oYFEJorVSrnPz7jGsmpBMRfMUPnODMDHFiRhARD6hnj6C-blL0V1FR192BMk84bUbUITUDag-YsXkxI_zCb5yf_AGsk1ky7LhkcOkRSRNm1wDfrM2OgKUZ49w84gJLnAN-2sfI0mbmOQD8sXOWdW8IR3aHelmaVOb3yoRT-2-JCzi1CyZ4nlgBX18DcuAf-y0y-AU"><script type="text/plain">
+  <idyl-code-block data-ide="p1=ZQ0pR4WSy0rDQBSGX-Uwq0RC8IJdpATXLly6MiLTdIoDk4lmJhophVoXXbhy6058gVZaCMXLK5x5IyfpDYTUs5mZw_9_w_k5fdLjgikSXPTJDdXXJCAJ5dLn3QdBPKJZoW0rVwziVKpUsHYkIxkLqhScWf255kJBP5JgS2mqeQxcaujlMtY8laBuc5oxp-oV7lpYVcZ0nkkoYA-K9rI9qNhNoDjv_IfZgeqkqdiyuLpid0w245K06xQeHLoQhrC_ZdbYKiBn46oYFEI4XqlWOfn3GddMSCci-IofOMGZGeLEjCAiHlDPHkF93aTor6KirrsDZZ5w2oyoQ2oG1B4wY_NiRviF3zg_-QNYJ7Nk2HHJ4NIjkibMrgG-WZsdAUszxrl5xAWWOAf8tI-Rpc3McwD4Y-cs694QjuwO9bI0qczvlQmn9t8SF3BqF0zwPLECvr4G5MBv-S0y-AU"><script type="text/plain">
 use console;
 
 class MathUtils {
@@ -167,7 +167,7 @@ main() {
     тетрадь одна. Классика — счётчик созданных объектов:
   </p>
 
-  <idyl-code-block data-ide="p1=jeG4F51SzUoDMRB-lWFOLZbFgnrY4smTz-CKLNvUBrLZssmiUhaqHjz0IF7Fi_gCVSzW0tZXmLyRk7pttUcDC8nk-5vM9rEjlTAYnvSxF9suhpjGUgeyfaWwgVZcWi4VRkCSaZMp0Yp0pBMVGwNHsYV-pIGXsbGVCUhtoZf1CsWnTMMh7C7hP4hc6nPQcSq4HiG90pg-3JBm7p7mNOfdZ4RruHezeZHYLPc-tYouLs-8Qn3l65ftShNUutV9a3PL5OBPpK3CDjQrdBnp0tv7_mtrh6rt4CKXVihd4-SPtHA3tKC3kPtobAnWKzX_OB2ZG-sZDzRyA3dNE5pG-BthBOu3PeTJ3boBTWm0AfzHmjvA8rSB_hV4cPTM8BF_E3dHY04w5QxjoBkfvM67G4ZAX-w8WdYGsMdT7-RZ6skvnsSDmvvgcMy_hJJFygC52obYDA6CfSy_AQ"><script type="text/plain">
+  <idyl-code-block data-ide="p1=j6cGTp1SzUoDMRB-lTCnFstiQXrY4smTz2BElm1qA7vZsslipSxUPXjoQbyKF_EFqlispa2vMHkjZ-q2VY8GFpLJ9zeZHUJXJ8pCeDKEfuR6EEIaaRPozmUCDXBq4KhUWCXizNgsUW1ppImTyFpxFDkxlEbQsi5yOhbaONHP-kVCp8yIQ7G_hn8jcm3OhYlSRXUJ-IJTfPdjXPg7XOKSdh8StnB2c3kRuyxnn1pFV4MzVqhvfHm5nrZBpVvdt3e3RA5-RfpT2BPNCl1KU7I991_bOlRtBxe5dioxNUr-gCt_jSt8DamPxh_BeqXGj9PVuXXMuMeJH_krnOFcwk-EVaTfYcijv_EjnONkB_iPNXUA5WkD-BVocPhE8Al9M3-LU0owpwxTgQs6sM6bH4cCP8l5tq6NxAFNvZtnKZOfmUSDWnJwcUy_RKKLlAB6sw2hGbSCFpRf"><script type="text/plain">
 use console;
 
 class Cat {
@@ -212,7 +212,7 @@ main() {
     константа и так одна на класс, по-другому не бывает:
   </p>
 
-  <idyl-code-block data-ide="p1=UwuUgnVQwUoDMRD9lWFOXVgWPLSHrQoiHoroxR4EVyTUtA1kU9lNqaUU6l4UFLwLHsQfqGBxqbb-wuSPnFSFghgIycy892bejLCttMwxPhnhhbBdjDEVykTqfKgxRCsvLaf6uYRWz-Q9LeuJSUxLizyHXWFhlBjg44sWlLFwsHN8tt9oNvcOj2ALagwfe4YXrQTrcNaKBpmyUptKgvRIM6AXWtK7u3M3HCQY-g7RmmDISaA5LV3h7l2RYLCaxiuKLBPDTR7gD2kbBlJ1ujav_9v7gRUn9EYlLVh9CvxMV_1_mJGWpmO7wbcZHJ-GaEQqeTH05Aqa8i3dNc3cFdNLb-SDg4LNvLrbGOiT1ctVbgJV3mo766We_OxJbHrB1Tk0eOVa9VMGqN9vjBtRLari-As"><script type="text/plain">
+  <idyl-code-block data-ide="p1=UU0q23VQwUoDMRD9lWFOLSwLHtzDVgURD0X0Yg-CKxJq2gayqeym1FIKdS8KCt4FD-IPtGBxqbb-wuSPnFSFghgIycy892beDLGltMwxPh3ipbAdjDEVyoTqYqAxQCuvLKd6uYRm1-RdLWuJSUxTizyHPWFhmBjg44sWlLFwuHtyflBvNPaPjmEbIoaPPMOLVqrrcNYK-5myUptKgvREM6ApLend3btbDhIMfIdwTTDgJNCclq5wD65IsLqaxiuKLBODLR7gD2kH-lK1Ozav_dv7kRXH9EYlLVh9AvxMVv1_mKGWpm071W8zODoL0IhU8mLo2RU04Vu6G5q5a6aX3sgHBwWbeXV3MdAnq5er3Bg2eautrJt68osnsekFV-dQ55Vr1UsZoH6_MW6EURjh6As"><script type="text/plain">
 use console;
 
 class Cat {

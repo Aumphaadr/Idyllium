@@ -3133,28 +3133,48 @@ main() {
   );
 });
 
-test('beginner mistakes get targeted hints', () => {
-  // '=' вместо '==' в условии — подсказка первой строкой, лавина остаётся.
-  assertFails(`
-    main() {
-      int x = 5;
-      if (x = 5) {}
-    }
-  `, "assignment '=' is not allowed in a condition — did you mean '=='");
+test('a mistyped equality in a condition reports one error at each offending sign', () => {
+  const hint = "assignment '=' is not allowed in a condition — did you mean '==' ?";
+  for (const statement of [
+    'if (a = b) {}',
+    'if (a != 0) {} else if (a = b) {}',
+    'if ((a = b + 1) and b != 0) {}',
+    'while (b > 0 and a = b) {}',
+    'do { a = a + 1; } while (a = b);',
+    'for (a = 0; a = b; a = a + 1) {}',
+  ]) {
+    const result = compileIdyllium(`main() {\nint a = 0; int b = 1;\n${statement}\n}`, { file: 'new_file.idyl' });
+    const column = statement.indexOf('a = b') + 3;
+    assert(!result.success && result.jsCode === null, `expected compilation to fail for ${statement}`);
+    assert(result.diagnosticsText === `new_file.idyl:3:${column}: compile error: ${hint}`, result.diagnosticsText);
+  }
 
-  assertFails(`
+  const separateErrors = compileIdyllium(`
+    main() {
+      int a = 0;
+      if (a = 1 or a = 2 {
+        a = 3
+      }
+    }
+  `);
+  const messages = separateErrors.diagnostics.map(diagnostic => diagnostic.message);
+  const expected = [hint, hint, "expected ')' after if condition", "expected ';' after assignment"];
+  assert(messages.join('\n') === expected.join('\n'), separateErrors.diagnosticsText);
+});
+
+test('condition recovery respects assignments, named arguments and nested function bodies', () => {
+  assertCompiles(`
+    bool function is_zero(int value = 0) { return value == 0; }
     main() {
       int x = 0;
-      while (x = 3) {}
+      if (is_zero(value = x)) { x = 1; }
+      for (x = 0; x != 3; x = x + 1) {}
+      if ((bool function(int value = 0) { value = 1; return value == 1; }) == is_zero) {}
     }
-  `, "did you mean '=='");
+  `);
+});
 
-  assertFails(`
-    main() {
-      for (int i = 0; i = 10; i += 1) {}
-    }
-  `, "did you mean '=='");
-
+test('beginner mistakes get targeted hints', () => {
   // Беглецы из C/JS: &&, ||, ! — восстановление честными and/or/not
   // оставляет ровно одну ошибку.
   assertFails(`

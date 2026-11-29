@@ -4367,6 +4367,7 @@
     "Frame",
     "Animation",
     "Bitmap",
+    "Icon",
     "Image",
     "ImageBox",
     "KeyboardEvent",

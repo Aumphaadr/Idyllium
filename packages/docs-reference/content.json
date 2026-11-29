@@ -335,7 +335,7 @@
         },
         {
           "title": "База из модуля и база-виджет",
-          "description": "Базовый класс не обязан лежать в том же файле. Расширять можно класс пользовательского модуля (class Cub extends zoo.Lion — с обычным parent(), приватностью и правилом «статики не наследуются») и обычный виджет: gui.Button, gui.Label, gui.Frame, gui.CheckBox, gui.RadioButton, gui.LineEdit, gui.TextEdit, gui.ProgressBar, gui.Slider, gui.SpinBox, gui.ComboBox, gui.ImageBox. Наследник виджета ЕСТЬ виджет: у него все свойства и события базы, он идёт в add_child(), рисуется и ловит события, а type_name() называет его собственный класс. У виджета нет конструктора, поэтому parent() наследнику виджета запрещён — свойства настраивают прямо в его конструкторе. Имя поля, метода или события не может совпадать с членом виджета. gui.Window, gui.Canvas, gui.Timer, диалоги и не-виджетные типы библиотеки (json.Value, time.stamp и прочие) базой быть не могут. Составной виджет принято собирать наследником gui.Frame: дочерние виджеты — поля, сборка — в конструкторе.",
+          "description": "Базовый класс не обязан лежать в том же файле. Расширять можно класс пользовательского модуля (class Cub extends zoo.Lion — с обычным parent(), приватностью и правилом «статики не наследуются») и обычный виджет: gui.Button, gui.Label, gui.Frame, gui.CheckBox, gui.RadioButton, gui.LineEdit, gui.TextEdit, gui.ProgressBar, gui.Slider, gui.SpinBox, gui.ComboBox, gui.ImageBox и gui.Icon. Наследник виджета ЕСТЬ виджет: у него все свойства и события базы, он идёт в add_child(), рисуется и ловит события, а type_name() называет его собственный класс. У виджета нет конструктора, поэтому parent() наследнику виджета запрещён — свойства настраивают прямо в его конструкторе. Имя поля, метода или события не может совпадать с членом виджета. gui.Window, gui.Canvas, gui.Timer, диалоги и не-виджетные типы библиотеки (json.Value, time.stamp и прочие) базой быть не могут. Составной виджет принято собирать наследником gui.Frame: дочерние виджеты — поля, сборка — в конструкторе.",
           "code": "use gui;\n\nclass LabeledSlider extends gui.Frame {\n    gui.Slider slider;\n    gui.Label readout;\n\n    constructor LabeledSlider(string box_title, int max_value) {\n        this.title = box_title;\n        this.slider.max = max_value;\n        this.slider.on_change = this.refresh;\n        this.add_child(this.slider);\n        this.add_child(this.readout);\n        this.refresh();\n    }\n\n    void function refresh() {\n        this.readout.text = to_string(this.slider.value) + \" / \" + to_string(this.slider.max);\n    }\n}\n\ngui.Window win;\nLabeledSlider volume(\"Громкость\", 20);\nwin.add_child(volume);"
         },
         {
@@ -1040,6 +1040,10 @@
     "gui.Frame": {
       "description": "Видимый контейнер, который группирует вложенные виджеты.",
       "example": "gui.Frame panel;\npanel.title = \"Параметры\";\npanel.add_child(name_input);"
+    },
+    "gui.Icon": {
+      "description": "Показывает значок Klaarheid Icons. Свойство icon выбирает рисунок по имени, а text_color задаёт его цвет. Пользовательский класс может наследовать gui.Icon.",
+      "example": "gui.Icon signal;\nsignal.icon = \"wifi\";\nwin.add_child(signal);"
     },
     "gui.ImageBox": {
       "description": "Виджет для показа image.Static или image.Animation внутри окна.",

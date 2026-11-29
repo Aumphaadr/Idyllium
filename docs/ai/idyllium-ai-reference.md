@@ -4,7 +4,7 @@ This file is a compact AI-friendly reference for the Idyllium programming
 language. It is intended to be pasted into general-purpose AI chatbots so they
 can generate, explain, review, and test Idyllium code.
 
-Current language target: Idyllium 1.6.3.
+Current language target: Idyllium 1.6.6.
 
 This reference describes implemented behavior. Ideas from planning documents
 and exploratory specs are not language features until they are implemented and
@@ -1536,11 +1536,11 @@ Widget inheritance has its own contract:
   `gui.ComboBox`, `gui.ImageBox`, `gui.Icon` (since 1.6.3: an icon from the
   site's own set — `icon = "play"`, `"star"`, `"folder"`…, fitted to the smaller
   side, coloured by `text_color`; the full list of names is in the reference. Since
-  1.6.4 the set is the "precise icons" pack — 236 names, given by what they depict:
+  1.6.4 the set is the "precise icons" pack, with names given by what they depict:
   `x`, `circle-info`, `file-plus`, `window-terminal`…; the 1.6.3 names are gone, no
   aliases. The icons come from the Klaarheid Icons set
   (https://aumphaadr.github.io/Klaarheid-Icons/), developed by the author of
-  Idyllium and published under the MIT-0 licence; Idyllium carries 236 of its icons).
+  Idyllium and published under the MIT-0 licence; Idyllium carries 553 of its icons).
   `gui.Window`, `gui.Canvas`, `gui.Timer`,
   dialogs and non-gui library types (`json.Value`, `time.stamp`, …) are a
   compile error.
@@ -3515,7 +3515,8 @@ stop()
 restart()
 ```
 
-`interval` is in milliseconds (`timer.interval = 1000;` ticks once per second).
+`interval` is a positive integer in milliseconds. It defaults to 1000 (one tick
+per second). Assigning zero or a negative value raises a runtime error on that line.
 `running` is a read-only flag. `stop()` pauses the timer and keeps the elapsed
 progress; `start()` resumes from that point; `restart()` starts over from zero.
 

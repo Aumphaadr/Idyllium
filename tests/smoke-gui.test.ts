@@ -1666,6 +1666,26 @@ test('gui timers tick during gui steps', async () => {
   assert(label().properties.text === '3', `expected stopped timer to stay at 3, got ${JSON.stringify(label())}`);
 });
 
+test('a timer rejects a nonpositive interval at assignment and keeps its previous interval', async () => {
+  const result = await runIdyllium(`use gui;
+use console;
+main() {
+    gui.Timer timer;
+    console.writeln(timer.interval);
+    timer.interval = 1;
+    timer.start();
+    int decrement = 4;
+    try {
+        timer.interval -= decrement;
+    } catch (err) {
+        console.writeln(err);
+    }
+    console.writeln(timer.interval, " ", timer.running);
+}`, {}, { file: 'timer.idyl' });
+  assert(result.success, result.runtimeError ?? result.compilation.diagnosticsText);
+  assert(result.output === '1000\ntimer.idyl:10: runtime error: Timer.interval must be greater than 0 ms, got -3\n1 true\n', result.output);
+});
+
 test('gui timer supports pause resume restart and the running flag', async () => {
   const result = await runWithInspectableRuntime(`
     use gui;
@@ -3075,6 +3095,27 @@ test('composed custom widget updates via a method used as callback', async () =>
 // Полная поддержка extends (вердикт владельца, 2026-08-22, spec/some_widget_heirs):
 // наследник виджета — настоящая кнопка (__idylliumType базы, рендер невредим),
 // но со своими полями/методами и своим именем в type_name (__idylliumClass).
+
+test('a custom icon renders new icons and handles clicks as gui.Icon', async () => {
+  const { runtime } = await runWithInspectableRuntime(`
+    use gui;
+    class StatusIcon extends gui.Icon {
+      void function connect() { this.icon = "wifi"; }
+    }
+    main() {
+      gui.Window win;
+      StatusIcon badge;
+      badge.icon = "graduation-cap";
+      badge.on_click = badge.connect;
+      win.add_child(badge);
+      win.show();
+    }
+  `);
+  const badge = () => runtime.getWindows()[0].children[0];
+  assert(badge().type === 'gui.Icon' && badge().properties.icon === 'graduation-cap', 'expected a graduation-cap icon');
+  await runtime.dispatchGuiEvent(badge().id, 'click', {});
+  assert(badge().properties.icon === 'wifi', 'expected the inherited click event to change the icon');
+});
 
 test('widget heir keeps parent mechanics and carries its own state', async () => {
   // type_name говорит именем наследника, а не рантайм-типом базы.

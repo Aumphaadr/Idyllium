@@ -1,4 +1,4 @@
-/* Idyllium 1.6.5 — собрано tools/build-embed.js из packages/embed/; править источники. */
+/* Idyllium 1.6.6 — собрано tools/build-embed.js из packages/embed/; править источники. */
 "use strict";
 (() => {
   // packages/web-ide/src/idyllium-highlight.js
@@ -63,6 +63,7 @@
     "Frame",
     "Animation",
     "Bitmap",
+    "Icon",
     "Image",
     "ImageBox",
     "KeyboardEvent",

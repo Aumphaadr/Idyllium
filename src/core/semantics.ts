@@ -286,7 +286,7 @@ interface UserClassInfo {
  *  своей жизнью — им наследники не положены. */
 const EXTENDABLE_WIDGETS = new Set([
   'Button', 'Label', 'Frame', 'CheckBox', 'RadioButton', 'LineEdit',
-  'TextEdit', 'ProgressBar', 'Slider', 'SpinBox', 'ComboBox', 'ImageBox',
+  'TextEdit', 'ProgressBar', 'Slider', 'SpinBox', 'ComboBox', 'ImageBox', 'Icon',
 ]);
 
 /** Библиотечные типы, у которых текстовый вид есть, но реестр о нём молчит:

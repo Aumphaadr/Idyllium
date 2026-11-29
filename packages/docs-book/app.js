@@ -17,7 +17,7 @@
     'istream', 'ostream', 'stream', 'stamp',
     'Window', 'Widget', 'Button', 'Label', 'SpinBox', 'FloatSpinBox',
     'LineEdit', 'CheckBox', 'ProgressBar', 'TextEdit',
-    'ComboBox', 'Slider', 'Frame', 'Timer', 'Modal', 'RadioButton', 'ImageBox',
+    'ComboBox', 'Slider', 'Frame', 'Timer', 'Modal', 'RadioButton', 'ImageBox', 'Icon',
     'Canvas', 'KeyboardEvent', 'MouseEvent', 'MouseScrollEvent',
     'int8', 'int16', 'int32', 'int64',
     'uint8', 'uint16', 'uint32', 'uint64',
@@ -471,17 +471,19 @@
 
     return `
       <nav class="lesson-footer" aria-label="Переход между уроками">
-        ${prev ? lessonStep(prev, UI.prevLabel, 'prev') : '<span></span>'}
-        ${next ? lessonStep(next, UI.nextLabel, 'next') : '<span></span>'}
+        ${renderCrossLink(lesson)}
+        ${prev ? lessonStep(prev, UI.prevLabel, 'prev') : ''}
+        ${next ? lessonStep(next, UI.nextLabel, 'next') : ''}
       </nav>
     `;
   }
 
   function lessonStep(lesson, label, direction) {
+    const chevron = direction === 'prev' ? 'chevron-left' : 'chevron-right';
     return `
       <a class="lesson-step ${direction}" href="${lessonUrl(lesson.sectionId, lesson.id)}">
-        <small>${label}</small>
-        <span>${escapeHtml(lesson.title)}</span>
+        ${window.IdylliumIcons?.svg(chevron, { size: 20 }) || ''}
+        <span><small>${label}</small>${escapeHtml(lesson.title)}</span>
       </a>
     `;
   }

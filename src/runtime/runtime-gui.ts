@@ -179,7 +179,13 @@ export function initializeGuiObject(obj: RuntimeObject, typeName: string, state:
   }
 
   if (typeName === 'Timer') {
-    obj.interval = 1000;
+    defineValidatedRuntimeProperty(obj, 'interval', 1000, (value, file, line) => {
+      const interval = intArgument(value, 'Timer.interval', file, line);
+      if (interval <= 0) {
+        throw new IdylliumRuntimeError(file, line, `Timer.interval must be greater than 0 ms, got ${interval}`);
+      }
+      return interval;
+    });
     obj.running = false;
     obj.__running = false;
     obj.__elapsedMs = 0;

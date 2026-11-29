@@ -12,7 +12,7 @@ export const BUILTIN_TYPES = new Set([
 ]);
 export const CLASS_NAMES = new Set([
   'Array', 'BarChart', 'Button', 'Canvas', 'CheckBox', 'Circle', 'Color', 'ComboBox', 'Complex', 'Drawable', 'FloatSpinBox', 'Font', 'Frame',
-  'Animation', 'Bitmap', 'Image', 'ImageBox', 'KeyboardEvent', 'Label', 'Line', 'LineChart', 'LineEdit', 'Melody', 'Modal', 'MouseEvent', 'MouseScrollEvent', 'Music',
+  'Animation', 'Bitmap', 'Icon', 'Image', 'ImageBox', 'KeyboardEvent', 'Label', 'Line', 'LineChart', 'LineEdit', 'Melody', 'Modal', 'MouseEvent', 'MouseScrollEvent', 'Music',
   'Database', 'Node', 'Object', 'PieChart', 'Post', 'ProgressBar', 'RadioButton', 'Rectangle', 'Request', 'Response', 'Result', 'Server',
   'Slider', 'Sound', 'SpinBox', 'Sprite', 'Statement', 'Static', 'TabWidget', 'Table', 'Text', 'TextEdit', 'Timer', 'Turtle', 'Value', 'Vector', 'Widget', 'Window',
 ]);

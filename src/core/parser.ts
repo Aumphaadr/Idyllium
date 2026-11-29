@@ -54,9 +54,12 @@ export interface ParseResult {
   readonly diagnostics: DiagnosticBag;
 }
 
+type ExpressionContext = 'value' | 'condition';
+
 export class Parser {
   private readonly diagnostics = new DiagnosticBag();
   private current = 0;
+  private expressionContext: ExpressionContext = 'value';
   // Позиция последней подсказки про кавычку в строке — защита от повтора.
   private quoteHintAt = -1;
   // Пределы глубины: парсер, семантика и кодоген обходят дерево рекурсивно,
@@ -873,8 +876,7 @@ export class Parser {
 
   private parseIfStatement(ifToken: Token = this.consume(TokenKind.KwIf, "expected 'if'")): IfStatement {
     this.consume(TokenKind.LeftParen, "expected '(' after if");
-    const condition = this.parseExpression();
-    this.hintAssignmentInCondition();
+    const condition = this.parseCondition();
     this.consume(TokenKind.RightParen, "expected ')' after if condition");
     const thenBranch = this.parseStatement();
     const elseBranch = this.match(TokenKind.KwElse)
@@ -953,8 +955,7 @@ export class Parser {
   private parseWhileStatement(): WhileStatement {
     const whileToken = this.consume(TokenKind.KwWhile, "expected 'while'");
     this.consume(TokenKind.LeftParen, "expected '(' after while");
-    const condition = this.parseExpression();
-    this.hintAssignmentInCondition();
+    const condition = this.parseCondition();
     this.consume(TokenKind.RightParen, "expected ')' after while condition");
     const body = this.parseStatement();
     return {
@@ -970,8 +971,7 @@ export class Parser {
     const body = this.parseStatement();
     this.consume(TokenKind.KwWhile, "expected 'while' after do body");
     this.consume(TokenKind.LeftParen, "expected '(' after while");
-    const condition = this.parseExpression();
-    this.hintAssignmentInCondition();
+    const condition = this.parseCondition();
     this.consume(TokenKind.RightParen, "expected ')' after do-while condition");
     const semicolon = this.consume(TokenKind.Semicolon, "expected ';' after do-while");
     return {
@@ -1002,9 +1002,8 @@ export class Parser {
 
     let condition: Expression | null = null;
     if (!this.check(TokenKind.Semicolon)) {
-      condition = this.parseExpression();
+      condition = this.parseCondition();
     }
-    this.hintAssignmentInCondition();
     this.consume(TokenKind.Semicolon, "expected ';' after for condition");
 
     let increment: ForClauseStatement | null = null;
@@ -1111,6 +1110,20 @@ export class Parser {
     };
   }
 
+  private withExpressionContext(context: ExpressionContext, parse: () => Expression): Expression {
+    const previous = this.expressionContext;
+    this.expressionContext = context;
+    try {
+      return parse();
+    } finally {
+      this.expressionContext = previous;
+    }
+  }
+
+  private parseCondition(): Expression {
+    return this.withExpressionContext('condition', () => this.parseExpression());
+  }
+
   private parseExpression(): Expression {
     if (this.nestingDepth >= Parser.MAX_NESTING_DEPTH) {
       const range = this.peek().range;
@@ -1163,8 +1176,12 @@ export class Parser {
 
   private parseEquality(): Expression {
     let expression = this.parseComparison();
-    while (this.match(TokenKind.EqualEqual, TokenKind.BangEqual)) {
+    while (this.match(TokenKind.EqualEqual, TokenKind.BangEqual)
+      || (this.expressionContext === 'condition' && this.match(TokenKind.Equal))) {
       const operator = this.previous();
+      if (operator.kind === TokenKind.Equal) {
+        this.error(operator.range, "assignment '=' is not allowed in a condition — did you mean '==' ?");
+      }
       const right = this.parseComparison();
       expression = this.binary(expression, operator, right);
     }
@@ -1315,7 +1332,8 @@ export class Parser {
           range: returnType.range,
         };
       }
-      return this.finishFunctionExpression(returnType);
+      // Вложенная функция может содержать свои присваивания и условия.
+      return this.withExpressionContext('value', () => this.finishFunctionExpression(returnType));
     }
 
     if (this.match(TokenKind.IntLiteral)) {
@@ -1475,6 +1493,7 @@ export class Parser {
         return '*';
       case TokenKind.Slash:
         return '/';
+      case TokenKind.Equal: // восстановление после опечатки в условии
       case TokenKind.EqualEqual:
         return '==';
       case TokenKind.BangEqual:
@@ -1830,14 +1849,6 @@ export class Parser {
       const before = this.tokens[this.current - 3];
       const name = before !== undefined && before.kind === TokenKind.Identifier ? before.lexeme : 'x';
       this.error(prev.range, `'--' is not an Idyllium operator — write '${name} = ${name} - 1'`);
-    }
-  }
-
-  // '=' вместо '==' в условии — бытовая ошибка; подсказка первой строкой,
-  // каскад честно остаётся (решение владельца).
-  private hintAssignmentInCondition(): void {
-    if (this.check(TokenKind.Equal)) {
-      this.error(this.peek().range, "assignment '=' is not allowed in a condition — did you mean '==' ?");
     }
   }
 

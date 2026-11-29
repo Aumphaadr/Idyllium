@@ -15,7 +15,7 @@
 
       <p>Простейший пример: таймер каждую секунду выводит случайное число на лейбл:</p>
 
-      <idyl-code-block data-ide="p1=v74YZWVSzWrbQBB-lWFPMhjFapocbPIAhR4LPVRFbK21NURaldU4TmoMaXMoNO8QKH2BBGJwnYa8wuiNMis5jkz3sMx-8-03vws1wdxUavhpob5qytRQFRptiOlFrvqKzDkJNKsMTGc4iq23nLZpWcgjtp4b9GARW5AjlPAjinMOc7SjFhQrpMwUBk4gVl43x1kRq457jill4j4cDDpoZnCakcDRURcmpLzV4t_8UF_VP_mW__Jjfc0rkMe6_s4PfNsEeE3rvf5icsj9vdVq7PBclHbyLXTxPzQpLSUVfvNx37zdc_kONdkMdiW1jl36h8d7mXzAwjggf2_5jR2iJePOdO4LHkgjAA4OIAKpZsWb-oof-V6qst0vpU0Ix6fy46zEFCYzOyYsOwPxR3TBCaWdWjh2RpNJBA2ivo_UG71y90qiMqnIoZ0G7oWzHO0nUJF2FPR2qJ-PTtNknGGeBo1arzO6KivnDXsZW7X83FdWF0bWi2_4rv7V1PkDmv4MgZ_qS17zP17VlxDJKk5cWXjuH5nxiu-kH2vewLvtPgnhZbWEFIXH4ZFaPgM"><script type="text/plain">
+      <idyl-code-block data-ide="p1=vfimPGVSzWrbQBB-lWFPMhjFyo8PNn2AQo-FHKogNtbaGiqtymocJzWGtDkU2ncohLxAAjW4SUNfYfRGnZUcR6Z7WGa_-fab36WaYm4qNfqwVJ80ZWqkCo02xPQqV31F5pIEmlcGZnMcx9ZbTtu0LOQRW88NerCMLcgRSniK4lzAAu24BcUKKTOFgTcQK6-b47yIVce9wJQycR8NBh00MzjLSODopAsTUt5q8S0_1Tf1N77n3_xc_-A1yGNTf-Envm8CvKb1Tp-bHHJ_b7UaO7wUpZ18C139D01LS0mFn33cw-M9l-9Qk81gV1Lr2KV_NNzL5D0WxgH5e8tv7BAtGXehc1_wQBoBcHAAEUg1a36sb_iZf0lVtvultAnh5KP8uCgxhencTgjLzkD8EV1wQmmnFk6c0WQSQYOo7yP1xq_cvZKoTCpyaGeBe-GsxvsJVKQdBb0d6uej0zSZZJinQaPW64yuyspFw17FVq3O-srqwsh68U9-qL83dX6Fpj8j4L_1NW_4D6_ra4hkFaeuLDz3Tma85gfpx4Yf4e12n4TwslpCisJhOFSrfw"><script type="text/plain">
 use gui;
 use random;
 
@@ -61,7 +61,7 @@ main() {
       <h2>Свойства таймера</h2>
       <p>У таймера всего два свойства:</p>
       <ul>
-        <li><code>interval</code> — интервал срабатывания в <strong>миллисекундах</strong> (1 секунда = 1000 мс)</li>
+        <li><code>interval</code> — интервал срабатывания в <strong>миллисекундах</strong>, от 1 мс. По умолчанию он равен 1000 мс (1 секунда).</li>
         <li><code>on_tick</code> — событие «тик», о нём в следующей секции</li>
       </ul>
 
@@ -109,7 +109,7 @@ timer.restart();       // отсчёт пойдёт заново, уже с но
 
       <p>Пример с кнопками запуска и остановки — секундомер:</p>
 
-      <idyl-code-block data-ide="p1=vzGNDJVU3YrTQBR-lWGuUlxCWrVIizfeCV4KXhgJ2WTaHJzMlORk27UUSr0QfAhh8QVccGFZdPcVJm_kZJImk7armKuZ7zs_3zmZc9Z0BpzldPJ-TRchJnRC0xCEC_Elp2cU2Qo1VOSMzAuY-sIXFe0MyNoXRH8add-BiOWSLEFMa1CfXExYyshL4tMqFIci9alFLyHGRNNPPc9CEwbzBDU86sEIyOtY6krdqLvys_qtfqp79UvdlNs2bqfoTXjOOEFIWcCrY2PQAW5VmInote4WO5MCgxw-VUmfvTjmW51j75hcaXzonSAuTb1HYl8ViFKQHMMMg3PcN7G9d1rVVblTP8ptuWtFd1YrO3oHV0mHo79klYte0vp6kPNePVgZGxNT59g7hB9L-FY3IjPtyKzWZC4IZNlFyOuu9f00R3IWSRHnmu5ztbcUAUL0UbMXEmIyK0SEIK0HarS1IfanJ2Q47fjjd4EyyDEDMXcaj0Fjvulp6NqsdUT8n0JqzcbLsSMetPD_gsmFc1pdNTphHAdRAjx2uiIH01N8W8tjdC3OZvNELk3ujS_o5sMZFWHK9LpQ39R1-dVM6o6Y_z4h6qHcqtt6YslIr5ZZJtPK9nv5RVte64m-VXfkdbMstMF-b2ijoTt2n9PNHw"><script type="text/plain">
+      <idyl-code-block data-ide="p1=vXczVZVUzYrbMBB-FaGTQxfjpCWUhF56K_RY6KEuxmsrsagsBXu8yTYEQnoo9CEKS1-gC11Ylu3uK8hv1LHs2HKSbalP0vfNzzdjzazpjAuW08mHNV2EkNAJTUMuXR5fCnpGga0AoSJnZF7wqS99WdHOgKx9SfBD1H3PZayWZMnltAbx5ELCUkZeEZ9WoQQvUp9a9JLHkCD93PMsNGF8ngDCox4MHEQdS1_pG31XftG_9S_9oO_1Tblt43aK3obnTBDgKQtEdWwMOsCtCjMRvdbdYmdKQpDzz1XSFy-P-Vbn2DsmV4gPvRPEpan3SOzrAkBJkkOYQXAO-ya2906rvip3-me5LXet6M5qZUfv4CrpcPSXrGrRS1pfD3I-6EcrY2Ni6hx7h_BTCd9hIzLTjsxqTeZyCSy7CEXdtb4fciRnkZJxjnSfq72VDIBHn5C9UDwms0JGwJX1QI22NsT-9IwMpx1__C5ABTlkXM6dxmPQmG96Gro2o45I_FNIrdl4OXbEgxb-XzC1cE6rq0YnjOMgSriIna7IwfQU39byFF2Ls9k8UUuTe-NLuvl4RmWYMlwX-ru-Lr-ZSd0R898nRD-WW31bTywZ4WqZZSqtbH-UX9HyGif6Vt-RN82yQIP93kCjoTt2x3TzBw"><script type="text/plain">
 use gui;
 
 main() {
@@ -174,7 +174,7 @@ main() {
       <h2>Однократное срабатывание с задержкой</h2>
       <p>Таймер можно использовать для выполнения действия один раз через заданную задержку — для этого нужно остановить его после первого срабатывания:</p>
 
-      <idyl-code-block data-ide="p1=q0J3Yo1TwU7bQBD9ldGeEilaAhE9JOqlt94r9YArZOINXtVeo3idgKJIkB6QmkNvvZVLfyBBGLlA01_Y_aO-tXFiwQVbsmbnzc68NzOesZGMRMr6RzN25uuQ9VnsS8VlcBGxDtPiXMOVpYJOMznwlKcc3GrTzFOEB17-WaogmdJUqkHlhMV1KGJB78ljLlUks9hjDXgqAx0C7nW7DW8o5Gmo4d4_bLq11FGVy9zYhXk0G3NvcvMX78bkZO5w-GOvAN2awuRloR29D5nWiaITXdODxZ2wKuMvs0K2J1MQPkhqf2yJusBzRG3JOMfFS0ct5aCUsqv7ScZiTNp9n6NLm0ulxXjiR5X67oBob496ZK9Q_cF-g6g7u6wTVVcSdazl8CtuTBIZ0ChTQy2TxhhqLhOZypOyVyM_SsVgh1aJUp2ctdpVSbMpW7ZCwRUa94jW3cLKzVOH7DWQjVnbJQHOQc5eAlublV3YZRmHKTjObgQ4VoXm2wY4MmA9jN5EezeNnxhm8aobnPPtUJpi_LGGmpe13cr4QXA8DGUUtJC_3dilNEym5Z25p9j8S4cpPxZYcXMDtd_LogsqR9cn8w-qC7cW9pJ6-B1G4yR2sb_tNSLXIFeYB_r4vOAIqHcdQfv8HT9k8_8"><script type="text/plain">
+      <idyl-code-block data-ide="p1=qQTJO41TwU7bQBD9ldGeEilaAlE5JOqlt94r9YArZOINXtVeo3idgKJIkB6QmkNvvZVLfyBBGLlA01_Y_aO-tXFiwQVbsmbnzc68NzOesZGMRMr6RzN25uuQ9VnsS8VlcBGxDtPiXMOVpYJOMznwlKcc3GrTzFOEB17-WaogmdJUqkHlhMV1KGJB78ljLlUks9hjDXgqAx0C7nW7DW8o5Gmo4d5_13RrqaMql7mxC_NoNube5OYv3o3Jydzh8MdeAbo1hcnLQjt6HzKtE0UnuqYHizthVcZfZoVsT6YgfJDU_tgSdYHniNqScY6Ll45aykEpZVf3k4zFmLT7PkeXNpdKi_HEjyr13QHR3h71yF6h-oP9BlF3dlknqq4k6ljL4VfcmCQyoFGmhlomjTHUXCYylSdlr0Z-lIrBDq0SpTo5a7WrkmZTtmyFgis07hGtu4WVm6cO2WsgG7O2SwKcg5y9BLY2K7uwyzIOU3Cc3QhwrArNtw1wZMB6GL2J9m4aPzHM4lU3OOfboTTF-GMNNS9ru5Xxg-B4GMooaCF_u7FLaZhMyztzT7H5lw5Tfiyw4uYGar-XRRdUjq5P5h9UF24t7CX18DuMxknsYn_ba0SuQa4wD_TxecERUO86gvb5IT9k8_8"><script type="text/plain">
 use gui;
 
 main() {
@@ -246,7 +246,7 @@ timer.start();
           <tr>
             <td><code>interval</code></td>
             <td>свойство (<code>int</code>)</td>
-            <td>интервал между срабатываниями в миллисекундах; можно менять в любой момент</td>
+            <td>интервал между срабатываниями в миллисекундах (от 1 мс), можно менять в любой момент</td>
           </tr>
           <tr>
             <td><code>on_tick</code></td>
@@ -285,7 +285,7 @@ timer.start();
       <h3>«Молчаливая» ошибка: забыли <code>start()</code></h3>
       <p>Самая коварная ошибка — та, о которой компилятор молчит. Таймер не запускается сам: если забыть <code>start()</code>, программа скомпилируется и окно откроется, но тиков не будет.</p>
 
-      <idyl-code-block data-ide="p1=se6v021SzU7CQBB-lWVPJSELqHiA-AAmHk08WEMqXejG7dbAlp-QJgQTTfTiyZPxoC8gRqKAP68wfQWfxNlSsf70sJ1-3_SbmW92SJtC8g6t7g_psaM9WqW-IxQT7kDSAtW8rxEKO5y0QlGzla0MbeXJ0FYEH0TZnlBu0CM9oWpLECOmPe5zskVsaqSkCH2bZuiecLWH9HqplEE9LlqeRrhcycJaaLnUgmt4g0V8BvewgGd4iC9gRuIxfs7gBabxKCny3dqOc8glkeZM9ZKY9VFtrfQDGvyFzPTLslfwGJ8wxn7J7wqft4k2Z_pjEjOhNG93HWkmKa0mXHKBqmvROEKqGwiXNEPV0CLIWPpf_Vscdp5bORil72IxFe1op62tfI18nF4SeEI_JmgNWpT7atf46LhuveEJ6VqJfj5jcccLepYBIlvR6KBAleNz3DzcoNI5TGEej0kybpXAezzCfhK_yQbekmY78E3uHS5mChN4Nd2S7XTvmPB1BTCpzDZZhUaf"><script type="text/plain">
+      <idyl-code-block data-ide="p1=s6gRim1Sy07CQBT9lWFWJSED-GAB8QNMXJq4sIZUOtCJ06mBKY-QJgQTTXTjypVxoT8gRqKAj1-4_QW_xDulYn10Mb095_bce8-dIW0KyTu0uj-kx472aJX6jlBMuANJC1TzvkYo7HDSCkXNVrYytJUnQ1sRfBBle0K5QY_0hKotQYyY9rjPyRaxqZGSIvRtmqF7wtUe0uulUgb1uGh5GuHyZhbWQsulFlzDGyziM7iHBTzDQ3wBMxKP8XMGLzCNR0mR79Z2nEMuiTRnqpfErI9qa6Uf0OAvZKZflr2Cx_iEMfZLflf4vE20OdMfk5gJpXm760gzSWk14ZILVF2LxhFS3UC4pBmqhhZBxtL_6t_isPPcysEofReLqWhHO21t5Wvk4_SSwBP6MUFr0KLcV7vGR8d16w1PSNdK9PMZizte0LMMENmKRgcFqhyf4-bhBpXOYQrzeEyScasE3uMR9pP4TTbwljTbgW9y73AxU5jAq-mWbKd7x4SvK4BJZVZhFRp9Ag"><script type="text/plain">
 use gui;
 
 main() {
@@ -318,22 +318,21 @@ main() {
 
       <p>Если таймер «не работает» — первым делом проверьте, есть ли в программе вызов <code>timer.start()</code>.</p>
 
-      <h3>Ошибка компиляции: строка вместо числа</h3>
-      <p><code>interval</code> ждёт число миллисекунд (<code>int</code>). Если написать <code>"1000"</code> в кавычках, получится строка — и компилятор откажется:</p>
+      <h3>Нулевой или отрицательный интервал</h3>
+      <p>Между двумя тиками должна пройти хотя бы одна миллисекунда. Попробуйте задать таймеру нулевой интервал.</p>
 
-      <idyl-code-block data-ide="p1=V4toNk2PwUrDQBCGX2WYUwshTQ_1kOADePfmegi41YVklWQrSgi08SB4sjfx4MWLRwtGQtX2Ff59IycVxTkMwz__zDdT8dRkuuT4qOKL1J1xzHlqbGhOrjMO2OkrJ9Ks1HQ6M4myyvbtwZAqZUlC1PDQ5Log1-fkR93VobFOF5dpRvukeBxFkeKEaDQiPOEFD1jiEfcx_dnwjje_9A35W3R-gQ9sAsIr4Qst-YVv_BwbrP3Nf0jp0sINhgKuleX6OGCb5lpuFsjK36GVgYZ2J8aErazo8InWz2ki_02L87z3PguyxUpIHdZ0IM9nZpaLwfyWMY_DvXDC9Tc"><script type="text/plain">
+      <idyl-code-block data-ide="p1=XBKIdzWOMQrCQBBFrzJMpRAWLUyR4AHs7YxFwI0uZFdJNqKEQLARPISNJ0gRkKB4hdkbOYk4xfB5__NnSkxUKnMMViUeYrvDAHWsjFCbc4oeWnmyjIpcwrZQYWQi09ujMZSRAR6mYqm0zMD2O_zRQQtlrMyOcQpzmLBRRQartYcm1pI76U6Nu1FLnbvAUBEAfVxNT3pR62qY8f0k2-s--3BXTjb0ZreDBT-XqkJzQP1lgFPhCx-rLw"><script type="text/plain">
 use gui;
 
 main() {
     gui.Timer timer;
-    timer.interval = "1000";  // ОШИБКА: interval ждёт число, а не строку
-    timer.start();
+    timer.interval = 0;
 }
 </script></idyl-code-block>
 
-      <idyl-error-block>main.idyl:5:22: compile error: cannot assign 'string' value to 'int' variable</idyl-error-block>
+      <idyl-error-block>main.idyl:5: runtime error: Timer.interval must be greater than 0 ms, got 0</idyl-error-block>
 
-      <p>Исправление: уберите кавычки — <code>timer.interval = 1000;</code>.</p>
+      <p>Ошибка выполнения возникает прямо при присваивании. То же произойдёт с отрицательным значением, в том числе если оно получилось при вычислении. Для тика раз в секунду задайте <code>timer.interval = 1000;</code>. Если хотите поставить таймер на паузу, вызовите <code>timer.stop();</code>.</p>
     </div>
 
     <!-- Lesson navigation -->

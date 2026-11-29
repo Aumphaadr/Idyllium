@@ -255,9 +255,9 @@
     "console.if.010": {
       "kind": "compile_error",
       "diagnosticIncludes": [
-        "expected ')' after if condition"
+        "assignment '=' is not allowed in a condition — did you mean '==' ?"
       ],
-      "reason": "Auto 2026-07-25 (миграция редактуры): пример падает на компиляции."
+      "reason": "В условии примера стоит одинарное '=' вместо '=='."
     },
     "console.increment.007": {
       "kind": "compile_error",
@@ -797,11 +797,11 @@
       "reason": "Auto 2026-07-25 (миграция редактуры): пример падает на компиляции."
     },
     "widgets.timer.009": {
-      "kind": "compile_error",
+      "kind": "runtime_error",
       "diagnosticIncludes": [
-        "cannot assign 'string' value to 'int' variable"
+        "Timer.interval must be greater than 0 ms, got 0"
       ],
-      "reason": "Auto 2026-07-25 (миграция редактуры): пример падает на компиляции."
+      "reason": "Таймер получает нулевой интервал."
     },
     "widgets.window.003": {
       "kind": "compile_error",
